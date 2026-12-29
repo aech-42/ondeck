@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;z-index:-1;background:var(--logo) center/auto min(94vh,150vw) no-repeat;opacity:.34}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:var(--logo) center/auto min(94vh,150vw) no-repeat;opacity:.2}
 html{background:#000}body{background:transparent;isolation:isolate}
 h1,h2,.big{font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance;overflow-wrap:anywhere}
 h1{font-size:2.4rem}h2{font-size:1.35rem}
@@ -63,27 +63,34 @@ section{margin-bottom:30px}
 #dm .cols>div:last-child section,#home section,#pJoin,.new{background:var(--row);border-radius:12px;padding:16px}#home section{margin-bottom:16px}
 .c.now,.status,.go,.d button{text-shadow:none}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr);gap:8px}}
-/* TV */
-#art div{position:absolute;inset:0;z-index:-1;background:#000 center/cover no-repeat;opacity:0;transition:opacity 1.2s}#art div.on{opacity:1}#art div.fit{background-size:contain}
-body.tvv{overflow:hidden}body.tvv:before{display:none}#tv:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--logo) center/auto 94% no-repeat;opacity:.8}
-#tv{position:fixed;left:50%;top:50%;width:calc(100*var(--vw));height:calc(100*var(--vh));transform:translate(-50%,-50%) rotate(180deg);background:#000;overflow:hidden;padding:calc(3.5*var(--vh)) calc(2.5*var(--vw));display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) calc(31*var(--vw));gap:calc(2.5*var(--vw))}#art{position:absolute;inset:0;z-index:-1}
+/* down and death saves */
+.st{flex:none;font-size:.78em;font-weight:700;border-radius:4px;padding:1px 8px;background:#8a1f1c;color:#fff;text-shadow:none}.st.stable{background:#2f5d3a}.st.dead{background:#000;border:1px solid #8f7a72}
+.c.dead .w{text-decoration:line-through;opacity:.7}.status.dead{background:#1b1413;border:1px solid #8f7a72}
+.saves{display:grid;grid-template-columns:auto auto;gap:8px 14px;align-items:center;justify-content:start}.saves span{display:flex;gap:8px}
+.saves button.pip{width:46px;min-width:46px;height:46px;border-radius:50%;padding:0;border:2px solid var(--dim);background:#140908}
+.saves button.pip[aria-pressed=true]{background:#c62d26;border-color:#fff}.saves button.pip.ok[aria-pressed=true]{background:#3c9a55}
+#pDown{background:var(--row);border-radius:12px;padding:14px;margin:0 0 14px}#pDown .saves{margin:12px 0 16px}
+.d .saves{width:100%;grid-template-columns:auto auto auto auto;gap:8px;font-size:.9rem;text-shadow:none}.d .saves button.pip{width:32px;min-width:32px;height:32px;min-height:32px}
+/* TV: information first, picture faded behind it. Sizes are set by size() so names and list fill the screen */
+#art{position:absolute;inset:0;z-index:-1}#art div{position:absolute;inset:0;background:#000 center/cover no-repeat;opacity:0;transition:opacity 1.2s}#art div.on{opacity:.28}#art div.fit{background-size:contain}
+body.tvv{overflow:hidden}body.tvv:before{display:none}#tv:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--logo) center/auto 94% no-repeat;opacity:.22}#tv.pic:before{display:none}
+#tv{position:fixed;left:50%;top:50%;width:calc(100*var(--vw));height:calc(100*var(--vh));transform:translate(-50%,-50%) rotate(180deg);background:#000;overflow:hidden;padding:calc(3*var(--vh)) calc(2*var(--vw));display:grid;grid-template:minmax(0,1fr)/minmax(0,1.12fr) minmax(0,1fr);gap:calc(2.2*var(--vw));text-shadow:0 0 calc(1.4*var(--vh)) #000}
 #tv #net{position:absolute;left:0;right:0;top:0;z-index:3}
-#tv .l{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:0;min-width:0}
-#tv .nowbox,#tvJoin,#tvList{background:rgba(10,5,4,.86);border-radius:calc(1.6*var(--vh))}
-#tvJoin{order:1;display:flex;gap:calc(1.4*var(--vw));align-items:center;font-size:calc(2.6*var(--vh));padding:calc(1.6*var(--vh))}#tvJoin .qr{width:calc(13*var(--vh));padding:calc(1*var(--vh));flex:none}
-#tv .nowbox{order:2;padding:calc(2.6*var(--vh)) calc(2.2*var(--vw));max-width:100%}
-#tvK{font-size:calc(3.4*var(--vh));color:var(--now);font-weight:600}
-#tvNow{font-size:min(calc(15*var(--vh)),calc(8.5*var(--vw)))}#tvNow.long{font-size:min(calc(9*var(--vh)),calc(5*var(--vw)))}
-#tvNext{font-size:calc(5*var(--vh));color:var(--next);margin-top:calc(1.4*var(--vh));font-weight:600;overflow-wrap:anywhere}#tvNext:empty{display:none}
-#tvList{margin:0;padding:calc(1.4*var(--vh)) calc(.8*var(--vw));align-self:end;max-height:100%;overflow:hidden;--s:1}#tvList:empty{display:none}
-#tvList .c{background:none;font-size:calc(calc(4.2*var(--vh))*var(--s));padding:calc(calc(1*var(--vh))*var(--s)) calc(1*var(--vw));line-height:1.2}#tvList .c:last-child{border-bottom:0}#tvList .c.now{background:var(--now)}#tvList .c .n{font-size:1em;width:2em}
-#tvList .w{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tvList .c.next .w:after{content:""}#tvList .c.next .w{color:var(--next)}
-#tv.lobby .l{flex-direction:row;justify-content:flex-start;align-items:flex-end;gap:calc(1.6*var(--vw))}#tv.lobby #tvJoin{font-size:calc(3.2*var(--vh));flex:none;max-width:60%}#tv.lobby #tvJoin .qr{width:calc(25*var(--vh))}#tv.lobby #tvNow{font-size:min(calc(8*var(--vh)),calc(4.2*var(--vw)))}
+#tv .l{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:0;min-width:0}
+#tv .nowbox{min-width:0}
+#tvK{font-size:calc(5.6*var(--vh));color:var(--now);font-weight:700;line-height:1.2}
+#tvNow{overflow-wrap:normal;line-height:1}
+#tvNext{font-size:calc(8.4*var(--vh));line-height:1.1;color:var(--next);margin-top:calc(3*var(--vh));font-weight:700;overflow-wrap:anywhere}#tvNext:empty{display:none}
+#tvJoin{position:absolute;left:0;bottom:0;display:flex;gap:calc(1.2*var(--vw));align-items:center;font-size:calc(2.6*var(--vh));line-height:1.25}#tvJoin .qr{width:calc(11*var(--vh));padding:calc(.8*var(--vh));flex:none}
+#tvList{margin:0;min-width:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#tvList .c{background:rgba(10,5,4,.6);font-size:1em;padding:.2em .4em;line-height:1.15;gap:.4em;font-weight:600}#tvList .c:last-child{border-bottom:0}#tvList .c.now{background:var(--now);text-shadow:none;font-weight:800}#tvList .c .n{font-size:1em;width:1.7em}
+#tvList .w{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tvList .c.next .w:after{content:""}#tvList .c.next .w,#tvList .c.next .n{color:var(--next)}#tvList .st{font-size:.62em}
+#tv.lobby .l{gap:calc(4*var(--vh))}#tv.lobby #tvJoin{position:static;font-size:calc(5*var(--vh));gap:calc(2*var(--vw))}#tv.lobby #tvJoin .qr{width:calc(42*var(--vh))}
 #tvBtns{position:absolute;right:14px;top:14px;display:flex;gap:8px;opacity:0;transition:opacity .3s}#tvBtns.on,#tvBtns:focus-within{opacity:1}
 body.idle{cursor:none}
-#tv.side{grid-template:minmax(0,1fr) auto/minmax(0,1fr);padding:calc(4*var(--vw));gap:calc(3*var(--vw))}#tv.side:before{background-size:88% auto;background-position:50% 22%}#tv.side #art div{background-size:contain;background-position:50% 24%}
-#tv.side .l,#tv.side.lobby .l{flex-direction:column;align-items:stretch;gap:calc(3*var(--vw))}#tv.side.lobby .l{justify-content:flex-end}#tv.side #tvJoin{align-self:flex-start;font-size:calc(4*var(--vw));gap:calc(3*var(--vw));padding:calc(2.5*var(--vw));max-width:100%}#tv.side #tvJoin .qr{width:calc(20*var(--vw));padding:calc(1.2*var(--vw))}#tv.side.lobby #tvJoin .qr{width:calc(38*var(--vw))}
-#tv.side .nowbox{padding:calc(3*var(--vw)) calc(4*var(--vw))}#tv.side #tvK{font-size:calc(4.5*var(--vw))}#tv.side #tvNow{font-size:calc(13*var(--vw))}#tv.side #tvNow.long{font-size:calc(9.5*var(--vw))}#tv.side #tvNext{font-size:calc(6*var(--vw))}#tv.side #tvList{align-self:stretch;padding:calc(2*var(--vw))}#tv.side #tvList .c{font-size:calc(calc(5.4*var(--vw))*var(--s));padding:calc(calc(1.4*var(--vw))*var(--s)) calc(2*var(--vw))}
+#tv.side{grid-template:auto minmax(0,1fr)/minmax(0,1fr);padding:calc(4*var(--vw));gap:calc(4*var(--vw))}#tv.side:before{background-size:88% auto}
+#tv.side #tvK{font-size:calc(6*var(--vw))}#tv.side #tvNext{font-size:calc(8*var(--vw));margin-top:calc(2*var(--vw))}#tv.side #tvList{justify-content:flex-start}
+#tv.side .l{padding-bottom:0}#tv.side #tvJoin{position:static;order:-1;font-size:calc(3.6*var(--vw));gap:calc(3*var(--vw));margin-bottom:calc(3*var(--vw))}#tv.side #tvJoin .qr{width:calc(15*var(--vw));padding:calc(1*var(--vw))}#tv.side.lobby #tvJoin{order:2;font-size:calc(5*var(--vw))}#tv.side.lobby #tvJoin .qr{width:calc(44*var(--vw))}
 @media(prefers-reduced-motion:no-preference){.status.now,.c.now{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.97)}}}
 </style>
 </head>
@@ -99,7 +106,7 @@ body.idle{cursor:none}
 </main></div>
 
 <div id="play" hidden><main>
-  <div id="pJoin"><h1>Join the fight</h1>
+  <div id="pJoin"><h1>Join the fight</h1><p id="pOut" hidden>You're not in this fight any more. Join again if you're still playing.</p>
     <form id="fJoin" style="display:grid;gap:14px;margin-top:20px">
       <label>Your name<input id="iName" maxlength="30" required autocomplete="off"></label>
       <label>Initiative<input id="iInit" type="number" inputmode="numeric" step="any" min="-20" max="99" placeholder="Leave blank if you haven't rolled"></label>
@@ -107,7 +114,7 @@ body.idle{cursor:none}
   <div id="pGame" hidden>
     <div class="row"><h2 id="pMe" style="flex:1"></h2><button id="bEdit">Change</button></div>
     <div id="pStat" class="status" role="status" aria-live="assertive"><div class="big" id="pBig"></div><p id="pSub"></p><button id="bPass" class="wide" hidden>Pass turn</button></div>
-    <p class="dim" id="pRound"></p><ol id="pList"></ol>
+    <div id="pDown" hidden></div><p class="dim" id="pRound"></p><ol id="pList"></ol>
   </div>
 </main></div>
 
@@ -2449,7 +2456,7 @@ var qrcode = function() {
 </script>
 <script>
 "use strict";
-const VER=9,ART=["Hellraisers logo", "Treetop city", "Desert sunset", "Turtle shell", "River camp", "Night market", "Ocean", "Plain grey", "Fey Maze", "Fey Woods", "L-Space", "The Lost Cause", "Kraken", "Volcano", "The Sticky Floor", "City map", "Floating city", "Steam train", "Doom Slayer"],$=i=>document.getElementById(i), P=new URLSearchParams(location.search), PRE="ttinit-v2-",TOP="ttinit/v2/";
+const VER=11,ART=["Hellraisers logo", "Treetop city", "Desert sunset", "Turtle shell", "River camp", "Night market", "Ocean", "Plain grey", "Fey Maze", "Fey Woods", "L-Space", "The Lost Cause", "Kraken", "Volcano", "The Sticky Floor", "City map", "Floating city", "Steam train", "Doom Slayer"],$=i=>document.getElementById(i), P=new URLSearchParams(location.search), PRE="ttinit-v2-",TOP="ttinit/v2/";
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[b%31]).join("");
 const base=location.href.split(/[?#]/)[0], show=i=>["home","play","tv","dm"].forEach(x=>$(x).hidden=x!==i);
@@ -2500,25 +2507,29 @@ function runDM(){
   function step(){const o=order();S.passed=false;S.key=rid(8);if(!o.length){S.now=null;S.round=0;return}
     const i=o.findIndex(c=>c.id===S.now);if(i<0){S.now=o[0].id;S.round=S.round||1}else{const j=(i+1)%o.length;if(j===0)S.round++;S.now=o[j].id}}
   function drop(id){const o=order();if(S.now===id){if(o.length>1)step();else{S.now=null;S.round=0}}S.list=S.list.filter(c=>c.id!==id)}
+  function fall(c,on){c.down=on;c.ok=c.bad=0}
   function add(c){const n=Object.assign({id:"c"+S.seq,tie:S.seq,hidden:false,mob:false,hp:null,max:null},c);S.seq++;S.list.push(n);return n}
   /* What players and the TV get. Hidden mobs are never in here. A hidden turn looks exactly like a held pass. */
   function pub(){const o=order(),i=o.findIndex(c=>c.id===S.now),c=o[i],wait=!!c&&(c.hidden||S.passed);let next=null;
     if(c)for(let k=1;k<o.length;k++){const x=o[(i+k)%o.length];if(!x.hidden){next=x.id;break}}
     else if(o.length)next=(o.find(x=>!x.hidden)||{}).id||null;
     return{t:"s",v:S.v,bg:G.i,rot:G.rot,ids:Object.fromEntries(S.list.filter(x=>x.pid).map(x=>[x.pid,x.id])),on:!!c,wait,now:c&&!wait?c.id:null,key:c&&!wait?S.key:null,next,round:c?(S.seen||1):0,
-      list:o.filter(x=>!x.hidden).map(x=>({id:x.id,name:x.name,init:x.init})),un:S.list.filter(x=>x.init==null&&!x.hidden).map(x=>x.name)}}
+      list:o.filter(x=>!x.hidden).map(x=>({id:x.id,name:x.name,init:x.init,down:!!x.down,ok:x.ok||0,bad:x.bad||0})),un:S.list.filter(x=>x.init==null&&!x.hidden).map(x=>x.name)}}
   function send(){const s=pub();for(const c of conns)if(c.open)try{c.send(s)}catch(e){}for(const r of links)r.send(TOP+S.code+"/s",s)}
   const mark=id=>{const was=Date.now()-(seen.get(id)||0)<16000;seen.set(id,Date.now());if(!was)draw()};
   function heard(m){if(!m||typeof m!=="object"||!m.id||done.has(m.id))return;done.add(m.id);if(done.size>500)done.delete(done.values().next().value);
     const tok=String(m.tok||"").slice(0,40);let p=tok&&S.list.find(x=>x.tok===tok);
     if(m.t==="hi"){if(p)mark(p.id);send()}
     else if(m.t==="ping"){if(p)mark(p.id)}
+    else if(m.t==="down"){if(p&&stat(p)!=="dead"&&!!p.down!==!!m.on){mark(p.id);change(()=>fall(p,!!m.on))}}
+    else if(m.t==="save"){const n=m.n|0;if(p&&p.down&&stat(p)!=="dead"&&(m.k==="ok"||m.k==="bad")&&n>=0&&n<=3&&(p[m.k]||0)!==n){mark(p.id);change(()=>p[m.k]=n)}}
     else if(m.t==="bg")art(G.i+(m.d<0?-1:1));
     else if(m.t==="join"){const name=clean(m.name),pid=String(m.pid||"").slice(0,40);if(!name||!tok||!pid)return;
       p=p||S.list.find(x=>!x.mob&&x.name.toLowerCase()===name.toLowerCase()&&!online(x));const init=num(m.init);
       if(p&&!m.edit&&p.tok===tok&&p.pid===pid&&p.name===name){mark(p.id);send();return}
+      if(!p&&!m.edit){send();return}  /* a phone waking up must not put a removed player back */
       change(()=>{if(!p)p=add({name,init:m.edit?init:null,tok,pid});else{p.tok=tok;p.pid=pid;p.name=name;if(m.edit){if(p.id===S.now&&init==null){if(order().length>1)step();else{S.now=null;S.round=0}}p.init=init}}seen.set(p.id,Date.now())},!p||!!m.edit)}
-    else if(m.t==="pass"){if(!p||p.id!==S.now||m.key!==S.key||S.passed)return;mark(p.id);
+    else if(m.t==="pass"){if(!p||p.id!==S.now||m.key!==S.key||S.passed||stat(p)==="dead")return;mark(p.id);
       change(()=>{if(S.hold)S.passed=true;else step()});if(S.hold&&$("cBeep").checked)sound([660,880])}}
   const status=()=>{const n=links.filter(r=>r.up()).length,d=!!(peer&&peer.open);$("dLink").textContent="Link check: direct "+(d?"ready":"off")+", relays "+n+" of "+links.length+". Version "+VER;
     net(n||d?(clash>5?"This game looks open in another tab. Close one of them.":""):"Not online yet. Check the internet.")};
@@ -2529,9 +2540,9 @@ function runDM(){
     peer.on("disconnected",()=>{status();setTimeout(()=>{if(!dead&&peer.disconnected&&!peer.destroyed)try{peer.reconnect()}catch(e){}},3000)});
     peer.on("error",e=>{if(e.type==="unavailable-id")clash++;if(!peer.open)again()})}
   function draw(){const o=order(),c=cur(),i=o.indexOf(c),nx=c&&o.length>1?o[(i+1)%o.length]:null;
-    $("dRound").textContent=c?"Round "+S.round:"Not started";$("dNow").textContent=c?c.name+(c.hidden?" (hidden)":""):"Ready when you are";
+    $("dRound").textContent=c?"Round "+S.round:"Not started";$("dNow").textContent=c?c.name+(c.hidden?" (hidden)":"")+(stat(c)?" ("+stat(c)+")":""):"Ready when you are";
     $("dNext").textContent=nx?"Next: "+nx.name+(nx.hidden?" (hidden)":""):"";
-    $("bNext").textContent=!c?"Start":S.passed?"Go":"Next";$("bNext").disabled=!o.length;$("bUndo").disabled=!undo.length;$("cHold").checked=S.hold;
+    $("bNext").textContent=!c?"Start":S.passed?"Go":stat(c)==="dead"?"Skip":"Next";$("bNext").disabled=!o.length;$("bUndo").disabled=!undo.length;$("cHold").checked=S.hold;
     $("dHeld").hidden=!S.passed;$("dHeld").textContent=S.passed?c.name+" has passed. Press Go when you're ready"+(nx?" for "+nx.name:"")+".":"";
     $("dEmpty").textContent=S.list.length?"":"Nobody yet. Show players the code, or add a mob.";
     $("dHint").hidden=S.hold||!S.list.some(x=>x.hidden);$("dHint").textContent="Tip: turn on Hold passes. Otherwise the pause during a hidden mob's turn gives it away.";
@@ -2539,13 +2550,14 @@ function runDM(){
     for(const x of o.concat(S.list.filter(y=>y.init==null))){
       const r=el("li","c d"+(x===c?" now":"")+(x.hidden?" hid":"")),n=el("input");n.type="number";n.step="any";n.value=x.init??"";n.setAttribute("aria-label",x.name+" initiative");
       n.onchange=()=>{const v=num(n.value);if(v==null&&x.id===S.now)return draw();change(()=>x.init=v)};
-      const w=el("div","w",x.name);if(x.hidden)w.append(el("span","tag","hidden"));if(x.tok&&!online(x))w.append(el("span","tag","offline"));if(x.init==null)w.append(el("span","tag","not rolled"));
+      const w=el("div","w",x.name);if(x.hidden)w.append(el("span","tag","hidden"));if(x.tok&&!online(x))w.append(el("span","tag","offline"));if(x.init==null)w.append(el("span","tag","not rolled"));if(x.down){const g=badge(x);g.style.marginLeft="8px";w.append(g)}
       const t=el("div","t"),b=(s,f,a)=>{const e=el("button","",s);e.type="button";if(a)e.setAttribute("aria-label",a);e.onclick=f;t.append(e)};
       if(x.max!=null){b("-",()=>hurt(x,-1),"Damage "+x.name);t.append(el("span","",x.hp+"/"+x.max+" HP"));b("+",()=>hurt(x,1),"Heal "+x.name)}
       const k=o.indexOf(x),up=o[k-1];if(k>0&&up.init===x.init)b("\u2191",()=>change(()=>{const q=up.tie;up.tie=x.tie;x.tie=q}),"Move "+x.name+" ahead of "+up.name);
       if(x.mob)b(x.hidden?"Reveal":"Hide",()=>change(()=>x.hidden=!x.hidden));
+      if(!x.mob){const k=stat(x);b(k==="dead"?"Revive":k?"Back up":"Down",()=>change(()=>fall(x,!x.down)),(k==="dead"?"Revive ":k?"Get up ":"Down ")+x.name)}
       b("Remove",()=>change(()=>drop(x.id)),"Remove "+x.name);
-      r.append(n,w,t);L.append(r)}}
+      r.append(n,w,t);if(x.down&&!x.mob){x.ok=x.ok||0;x.bad=x.bad||0;r.append(saves(x,(k,v)=>change(()=>x[k]=v),x.name+" "))}L.append(r)}}
   let on="";draw.quiet=()=>{const k=S.list.map(online).join();if(k!==on&&!(document.activeElement&&$("dList").contains(document.activeElement))){on=k;draw()}};
   function hurt(x,s){const v=prompt((s<0?"Damage to ":"Healing for ")+x.name);const n=Math.abs(parseInt(v,10));if(n)change(()=>x.hp=Math.max(0,Math.min(x.max,x.hp+s*n)))}
   $("bNext").onclick=()=>change(step);$("bUndo").onclick=()=>{if(undo.length){const hold=S.hold,toks=Object.fromEntries(S.list.map(c=>[c.id,c.tok]));const v=S.v,pids=Object.fromEntries(S.list.map(c=>[c.id,c.pid]));S=JSON.parse(undo.pop());S.v=v;bump();S.hold=hold;S.key=rid(8);for(const c of S.list)if(toks[c.id]){c.tok=toks[c.id];c.pid=pids[c.id]}store.set("init-dm",S);draw();send()}};
@@ -2558,7 +2570,7 @@ function runDM(){
   fetch("tv-backgrounds.js?v="+VER,{method:"HEAD"}).then(r=>{if(!r.ok)throw 0}).catch(()=>$("gErr").textContent="The pictures aren't there yet. Upload tv-backgrounds.js next to index.html.");
   $("cHold").onchange=e=>change(()=>{S.hold=e.target.checked},false);
   $("cBeep").checked=store.get("init-beep")!==false;$("cBeep").onchange=e=>{store.set("init-beep",e.target.checked);if(e.target.checked)sound([660,880])};
-  $("bNew").onclick=()=>{if(confirm("Clear all mobs and everyone's initiative?"))change(()=>{S.list=S.list.filter(c=>!c.mob);S.list.forEach(c=>c.init=null);S.now=null;S.round=S.seen=0;S.passed=false})};
+  $("bNew").onclick=()=>{if(confirm("Clear all mobs and everyone's initiative?"))change(()=>{S.list=S.list.filter(c=>!c.mob);S.list.forEach(c=>{c.init=null;fall(c,false)});S.now=null;S.round=S.seen=0;S.passed=false})};
   $("fMob").onsubmit=e=>{e.preventDefault();const name=clean($("mName").value),init=num($("mInit").value),hp=parseInt($("mHp").value,10)||null,q=Math.max(1,Math.min(20,parseInt($("mQty").value,10)||1));if(!name||init==null)return;
     change(()=>{for(let k=1;k<=q;k++)add({name:q>1?name.slice(0,27)+" "+k:name,init,mob:true,hidden:$("mHid").checked,hp,max:hp})});$("mName").value="";$("mHp").value="";$("mQty").value=1;$("mName").focus()};
   const url=base+"?v="+VER+"&room="+S.code;$("dCode").textContent=S.code;qr($("dQr"),url);$("dTvUrl").textContent="TV address: "+url+"&tv";
@@ -2575,18 +2587,22 @@ function link(room,hello,got){let conn,last=0,v=0;const t0=Date.now();
   const links=RELAYS.map(u=>relay(u,TOP+room+"/s",heard,()=>hey()));
   function tell(){const up=links.some(r=>r.up())||(conn&&conn.open),gap=Date.now()-(last||t0);
     net(last&&gap<13000?"":!up&&gap>6000?"This device can't get online. Check its internet.":gap<8000?"Connecting...":"Can't hear game "+room+". Is the DM's page open?")}
-  (function direct(){let over=false,p;try{p=newPeer()}catch(e){return}const again=()=>{if(over)return;over=true;try{p.destroy()}catch(e){}setTimeout(direct,15000)};
+  (function direct(){let over=false,p;try{p=newPeer()}catch(e){return}const again=()=>{if(over)return;over=true;try{p.destroy()}catch(e){}setTimeout(direct,5000)};
     p.on("open",()=>{const c=p.connect(PRE+room,{reliable:true});setTimeout(()=>{if(!c.open)again()},15000);c.on("open",()=>{conn=c;hey()});c.on("data",heard);c.on("close",again)});p.on("error",again)})();
   tell();setInterval(()=>{if(Date.now()-last>6000)hey();else{const h=hello();all({t:"ping",tok:h.tok})}tell()},4000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)hey()});
   return all}
-function rows(L,s){L.textContent="";for(const c of s.list){const r=el("li","c"+(c.id===s.now?" now":c.id===s.next&&s.on?" next":""));r.append(el("span","n",c.init),el("span","w",c.name));L.append(r)}}
+const stat=c=>!c||!c.down?"":c.bad>=3?"dead":c.ok>=3?"stable":"down",STAT={down:"Down",stable:"Stable",dead:"Dead"};
+function badge(c){const k=stat(c);return k?el("span","st "+k,STAT[k]):""}
+/* three circles each for saves and fails; tap to fill, tap the last one again to clear it */
+function saves(c,set,who){const b=el("div","saves");for(const[k,t]of[["ok","Saves"],["bad","Fails"]]){const g=el("span");for(let n=1;n<=3;n++){const p=el("button","pip "+k);p.type="button";const on=c[k]>=n;p.setAttribute("aria-pressed",on);p.setAttribute("aria-label",who+t.toLowerCase()+" "+n);p.onclick=()=>set(k,c[k]===n?n-1:n);g.append(p)}b.append(el("div","",t),g)}return b}
+function rows(L,s){L.textContent="";for(const c of s.list){const r=el("li","c"+(c.id===s.now?" now":c.id===s.next&&s.on?" next":""));if(stat(c)==="dead")r.classList.add("dead");r.append(el("span","n",c.init),el("span","w",c.name),badge(c));L.append(r)}}
 
 function runPlayer(room){
-  const K="init-me-"+room;let me=store.get(K)||{tok:rid(20),pid:rid(12),name:(store.get("init-name")||""),init:null,in:false},S,edit=false;if(!me.pid)me.pid=rid(12);
+  const K="init-me-"+room;let me=store.get(K)||{tok:rid(20),pid:rid(12),name:(store.get("init-name")||""),init:null,in:false},S,edit=false,lost=0;if(!me.pid)me.pid=rid(12);
   const form=()=>{$("iName").value=me.name;$("iInit").value=me.init??"";$("pJoin").hidden=me.in&&!edit;$("pGame").hidden=!me.in||edit};
-  const send=link(room,()=>me.in?{t:"join",tok:me.tok,pid:me.pid,name:me.name,init:me.init,edit:!!me.pend}:{t:"hi"},s=>{S=s;s.me=s.ids[me.pid]||null;if(s.me&&me.pend){me.pend=false;store.set(K,me)}draw()});
-  $("fJoin").onsubmit=e=>{e.preventDefault();const name=clean($("iName").value);if(!name)return;me.name=name;me.init=num($("iInit").value);const first=!me.in;me.in=true;me.pend=true;edit=false;store.set(K,me);store.set("init-name",name);
+  const send=link(room,()=>me.in?{t:"join",tok:me.tok,pid:me.pid,name:me.name,init:me.init,edit:!!me.pend}:{t:"hi"},s=>{S=s;s.me=s.ids[me.pid]||null;if(s.me&&me.pend){me.pend=false;store.set(K,me)}if(!me.in||s.me||me.pend)lost=0;else{lost=lost||Date.now();if(Date.now()-lost>7000){me.in=false;store.set(K,me);lost=0;$("pOut").hidden=false;form()}else send({t:"join",tok:me.tok,pid:me.pid,name:me.name})}draw()});
+  $("fJoin").onsubmit=e=>{e.preventDefault();const name=clean($("iName").value);if(!name)return;me.name=name;me.init=num($("iInit").value);const first=!me.in;me.in=true;me.pend=true;edit=false;$("pOut").hidden=true;lost=0;store.set(K,me);store.set("init-name",name);
     if(!send({t:"join",tok:me.tok,pid:me.pid,name,init:me.init,edit:true})&&!first)net("Not connected. It will send when you're back.");awake();form();draw()};
   $("bEdit").onclick=()=>{edit=true;form();$("iInit").focus();$("iInit").select()};
   $("bPass").onclick=()=>{if(S&&S.key&&send({t:"pass",tok:me.tok,key:S.key})){$("bPass").disabled=true}};
@@ -2597,18 +2613,28 @@ function runPlayer(room){
     if(!S||!S.me){b="Joining...";x="Hang on a second. If this doesn't change, check the DM's page is open."}
     else if(!mine){b="Roll initiative";x="Press Change and type in your number."}
     else if(!S.on){b="You're in";x="Waiting for the DM to start."}
-    else if(S.now===S.me){k="now";b="Your turn";x="Press the button when you're done."}
+    else if(S.now===S.me){k="now";b="Your turn";x=stat(mine)==="down"?"You're down. Roll a death save and mark it below.":stat(mine)==="stable"?"You're stable but out cold. Pass when you're ready.":"Press the button when you're done."}
     else if(S.next===S.me){k="next";b="On Deck";x="Get ready."}
     else{b=S.wait?"Waiting for the DM":(S.list.find(c=>c.id===S.now)||{name:"..."}).name+"'s turn";const o=S.list,n=o.find(c=>c.id===S.next);x=n?"On Deck: "+n.name:""}
     if(S&&S.on&&S.next===S.me&&S.wait)x="Get ready. Waiting for the DM.";
+    const my=stat(mine);if(my==="dead"&&S.on){k="dead";b="You're dead";x=S.now===S.me?"It's your turn. The DM will move things on.":"Only the DM can bring you back."}
+    const D=$("pDown"),sig=mine&&!edit?[my,mine.ok,mine.bad].join():"x";if(sig!==draw.sig){draw.sig=sig;D.textContent="";D.hidden=!mine||my==="dead";
+      if(!D.hidden){const go=el("button","wide",my?"I'm back up":"I'm down");go.type="button";go.id="bDown";go.onclick=()=>send({t:"down",tok:me.tok,on:!my});
+        if(my)D.append(el("h2","",my==="stable"?"Stable":"Death saves"),el("p","dim",my==="stable"?"Three saves. You're out cold but not dying.":"Three saves and you're stable. Three fails and you're dead."),saves(mine,(k,n)=>send({t:"save",tok:me.tok,k,n}),""));D.append(go)}}
     $("pStat").className="status "+k;$("pBig").textContent=b;$("pSub").textContent=x;$("bPass").hidden=k!=="now";if(k!=="now"||S.key!==draw.key)$("bPass").disabled=false;draw.key=S&&S.key;
-    const sig=k&&k+(S.key||"");
+    
     document.title=k==="now"?"YOUR TURN":k==="next"?"You're On Deck":"On Deck";
     if(S){$("pRound").textContent=S.on?"Round "+S.round:"Turn order";rows($("pList"),S)}}
   show("play");form();draw()}
 
 function runTV(room){show("tv");$("tv").append($("net"));let rot=180;
-  const fit=()=>{const side=rot%180!==0,w=side?innerHeight:innerWidth,h=side?innerWidth:innerHeight,t=$("tv").style;t.width=w+"px";t.height=h+"px";t.setProperty("--vw",w/100+"px");t.setProperty("--vh",h/100+"px");t.transform="translate(-50%,-50%) rotate("+rot+"deg)";$("tv").dataset.rot=rot;$("tv").classList.toggle("side",side)};
+  const fit=()=>{const side=rot%180!==0,w=side?innerHeight:innerWidth,h=side?innerWidth:innerHeight,t=$("tv").style;t.width=w+"px";t.height=h+"px";t.setProperty("--vw",w/100+"px");t.setProperty("--vh",h/100+"px");t.transform="translate(-50%,-50%) rotate("+rot+"deg)";$("tv").dataset.rot=rot;$("tv").classList.toggle("side",side);size()};
+  function size(){const T=$("tv"),side=T.classList.contains("side"),lobby=T.classList.contains("lobby"),w=T.clientWidth,h=T.clientHeight,N=$("tvNow"),B=N.parentNode,L=$("tvList"),C=T.querySelector(".l"),n=L.children.length;
+    /* biggest name that fits the space, without splitting a word */
+    const room=side?h*(lobby?.14:.26):lobby?h*.3:h*.68,min=h*.035;let f=side?w*.2:h*(lobby?.17:.34);
+    for(;;){N.style.fontSize=f+"px";if(f<=min||(N.scrollWidth<=N.clientWidth+1&&B.offsetHeight<=room))break;f*=.95}
+    if(!n)return;const space=side?h-C.offsetHeight-w*.13:h*.94;f=Math.min(side?w*.095:h*.098,space/n/1.62);
+    for(let k=0;k<14;k++){L.style.fontSize=f+"px";if([...L.querySelectorAll(".w")].every(e=>e.scrollWidth<=e.clientWidth+1))break;f*=.95}}
   addEventListener("resize",fit);fit();document.body.className="tvv lob";document.title="On Deck TV";const url=base+"?v="+VER+"&room="+room;qr($("tvQr"),url);$("tvCode").textContent=room;$("tvNow").textContent="Connecting...";
   $("bFull").onclick=()=>{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});awake()};
   document.addEventListener("fullscreenchange",()=>$("bFull").hidden=!!document.fullscreenElement);awake();
@@ -2622,9 +2648,9 @@ function runTV(room){show("tv");$("tv").append($("net"));let rot=180;
   const turn=d=>tell({t:"bg",d});$("tPrev").onclick=()=>turn(-1);$("tNext").onclick=()=>turn(1);
   document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")turn(1);if(e.key==="ArrowLeft")turn(-1)});
   const tell=link(room,()=>({t:"hi"}),s=>{const f=i=>(s.list.find(c=>c.id===i)||{}).name,big=!s.on?"Roll initiative":s.wait?"The DM is thinking...":f(s.now)||"";
-    $("tv").classList.toggle("lobby",!s.on);document.body.classList.toggle("lob",!s.on);$("tvK").textContent=s.on?"Round "+s.round:"";
-    $("tvNow").textContent=big;$("tvNow").classList.toggle("long",big.length>11);$("tvNext").textContent=s.on&&s.next?"On Deck: "+f(s.next):"";
-    $("tvWait").textContent=s.un.length?"Still to roll: "+s.un.join(", "):"";$("tvList").style.setProperty("--s",Math.min(1,12/Math.max(1,s.list.length)));rows($("tvList"),s);want=s.bg||0;paint();if(s.rot!=null&&s.rot!==rot){rot=s.rot;fit()}})}
+    $("tv").classList.toggle("lobby",!s.on);document.body.classList.toggle("lob",!s.on);$("tvK").textContent=s.on?"Round "+s.round+({down:", down: roll a death save",stable:", stable",dead:", dead"}[s.wait?"":stat(s.list.find(c=>c.id===s.now))]||""):"";
+    $("tvNow").textContent=big;$("tvNext").textContent=s.on&&s.next?"On Deck: "+f(s.next):"";
+    $("tvWait").textContent=s.un.length?"Still to roll: "+s.un.join(", "):"";rows($("tvList"),s);want=s.bg||0;$("tv").classList.toggle("pic",want>0);size();paint();if(s.rot!=null&&s.rot!==rot){rot=s.rot;fit()}})}
 
 const room=(P.get("room")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);
 $("fCode").onsubmit=e=>{e.preventDefault();const c=$("iCode").value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(c)location.href=base+"?v="+VER+"&room="+c};
