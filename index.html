@@ -123,7 +123,7 @@ section{margin-bottom:30px}
         <label class="check"><input type="checkbox" id="mHid" checked>Hidden from players</label><button>Add</button></form></section>
       <section><h2>Players join here</h2><div class="code" id="dCode"></div><div class="qr" id="dQr"></div>
         <div class="row" style="margin-top:12px"><button id="bCopy">Copy link</button><button id="bTv">Open TV view</button></div>
-        <p class="dim" id="dTvUrl" style="overflow-wrap:anywhere;font-size:.9rem"></p></section></div>
+        <p class="dim" id="dLink" style="font-size:.9rem"></p><p class="dim" id="dTvUrl" style="overflow-wrap:anywhere;font-size:.9rem"></p></section></div>
   </div></main>
 </div>
 <script>/* Includes PeerJS and qrcode-generator, both MIT licensed. */
@@ -2435,7 +2435,7 @@ var qrcode = function() {
 </script>
 <script>
 "use strict";
-const $=i=>document.getElementById(i), P=new URLSearchParams(location.search), PRE="ttinit-v1-";
+const $=i=>document.getElementById(i), P=new URLSearchParams(location.search), PRE="ttinit-v2-",TOP="ttinit/v2/";
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[b%31]).join("");
 const base=location.href.split(/[?#]/)[0], show=i=>["home","play","tv","dm"].forEach(x=>$(x).hidden=x!==i);
@@ -2450,15 +2450,38 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&lock)awak
 let ac;function sound(notes){if(!ac)return;let t=ac.currentTime;for(const f of notes){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g).connect(ac.destination);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.32);t+=.16}}
 document.addEventListener("pointerdown",()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}});
 
+/* ---------- getting messages across ----------
+   Two routes at once: straight between devices (PeerJS), and through free public relays (MQTT over a secure web socket).
+   Straight is quick but some routers block it. The relays work anywhere. Everything is safe to receive twice. */
+const RELAYS=window.RELAYS||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://test.mosquitto.org:8081/mqtt"];
+function relay(url,sub,got,changed){let ws,up=false,beat,wait=1500,heard=0;const E=new TextEncoder,D=new TextDecoder;
+  const str=t=>{const b=E.encode(t);return[b.length>>8,b.length&255,...b]};
+  const pack=(h,body)=>{let n=body.length;const l=[];do{let d=n%128;n=n>>7;if(n)d|=128;l.push(d)}while(n);const o=new Uint8Array(1+l.length+body.length);o[0]=h;o.set(l,1);o.set(body,1+l.length);return o};
+  const set=v=>{if(up!==v){up=v;changed()}};
+  function open(){let buf=new Uint8Array(0),dead=false;const over=()=>{if(dead)return;dead=true;clearInterval(beat);set(false);try{ws.close()}catch(e){}setTimeout(open,wait);wait=Math.min(wait*2,20000)};
+    try{ws=new WebSocket(url,"mqtt")}catch(e){setTimeout(open,20000);return}
+    ws.binaryType="arraybuffer";const slow=setTimeout(()=>{if(!up)over()},10000);
+    ws.onopen=()=>ws.send(pack(0x10,[...str("MQTT"),4,2,0,40,...str("tti"+rid(16))]));
+    ws.onclose=()=>{clearTimeout(slow);over()};ws.onerror=()=>{};
+    ws.onmessage=e=>{heard=Date.now();const n=new Uint8Array(e.data),b=new Uint8Array(buf.length+n.length);b.set(buf);b.set(n,buf.length);buf=b;
+      for(;;){if(buf.length<2)return;let i=1,len=0,m=1,d;do{if(i>=buf.length)return;d=buf[i++];len+=(d&127)*m;m*=128}while(d&128);if(buf.length<i+len)return;
+        const type=buf[0]>>4,q=(buf[0]>>1)&3,p=buf.slice(i,i+len);buf=buf.slice(i+len);
+        if(type===2){if(p[1]!==0)return over();ws.send(pack(0x82,[0,1,...str(sub),0]))}
+        else if(type===9){clearTimeout(slow);wait=1500;set(true);clearInterval(beat);beat=setInterval(()=>{if(Date.now()-heard>50000)return over();try{ws.send(pack(0xC0,[]))}catch(x){}},15000)}
+        else if(type===3){const t=(p[0]<<8)+p[1];let msg;try{msg=JSON.parse(D.decode(p.slice(2+t+(q?2:0))))}catch(x){}if(msg)got(msg)}}}}
+  open();
+  return{up:()=>up,send(topic,m){if(up&&ws.readyState===1){ws.send(pack(0x30,[...str(topic),...E.encode(JSON.stringify(m))]));return true}return false}}}
+
 /* ---------- DM: this browser owns the fight ---------- */
 function runDM(){
   let S=store.get("init-dm");
   if(!S||!Array.isArray(S.list))S={code:rid(5),list:[],now:null,key:"",round:0,seen:0,hold:false,passed:false,seq:1};
-  const conns=new Map();let undo=[],peer,timer;
+  const conns=new Set(),seen=new Map(),done=new Set();let undo=[],peer,timer,clash=0;if(!S.v)S.v=1;
+  const bump=()=>S.v=Math.max(S.v+1,Date.now());
   const order=()=>S.list.filter(c=>c.init!=null).sort((a,b)=>b.init-a.init||a.tie-b.tie);
   const cur=()=>S.list.find(c=>c.id===S.now);
-  const online=c=>[...conns.values()].includes(c.id);
-  const change=(f,keep=true)=>{if(keep){undo.push(JSON.stringify(S));if(undo.length>40)undo.shift()}f();const c=cur();if(c&&!c.hidden)S.seen=S.round;store.set("init-dm",S);draw();send()};
+  const online=c=>Date.now()-(seen.get(c.id)||0)<16000;
+  const change=(f,keep=true)=>{if(keep){undo.push(JSON.stringify(S));if(undo.length>40)undo.shift()}f();const c=cur();if(c&&!c.hidden)S.seen=S.round;bump();store.set("init-dm",S);draw();send()};
   function step(){const o=order();S.passed=false;S.key=rid(8);if(!o.length){S.now=null;S.round=0;return}
     const i=o.findIndex(c=>c.id===S.now);if(i<0){S.now=o[0].id;S.round=S.round||1}else{const j=(i+1)%o.length;if(j===0)S.round++;S.now=o[j].id}}
   function drop(id){const o=order();if(S.now===id){if(o.length>1)step();else{S.now=null;S.round=0}}S.list=S.list.filter(c=>c.id!==id)}
@@ -2467,24 +2490,28 @@ function runDM(){
   function pub(){const o=order(),i=o.findIndex(c=>c.id===S.now),c=o[i],wait=!!c&&(c.hidden||S.passed);let next=null;
     if(c)for(let k=1;k<o.length;k++){const x=o[(i+k)%o.length];if(!x.hidden){next=x.id;break}}
     else if(o.length)next=(o.find(x=>!x.hidden)||{}).id||null;
-    return{t:"s",on:!!c,wait,now:c&&!wait?c.id:null,key:c&&!wait?S.key:null,next,round:c?(S.seen||1):0,
+    return{t:"s",v:S.v,ids:Object.fromEntries(S.list.filter(x=>x.pid).map(x=>[x.pid,x.id])),on:!!c,wait,now:c&&!wait?c.id:null,key:c&&!wait?S.key:null,next,round:c?(S.seen||1):0,
       list:o.filter(x=>!x.hidden).map(x=>({id:x.id,name:x.name,init:x.init})),un:S.list.filter(x=>x.init==null&&!x.hidden).map(x=>x.name)}}
-  function send(){const s=pub();for(const[c,id]of conns)if(c.open)try{c.send(Object.assign({me:id||null},s))}catch(e){}}
-  function heard(c,m){if(!m||typeof m!=="object")return;
-    if(m.t==="tv"){conns.set(c,"");send()}
-    else if(m.t==="join"){const name=clean(m.name),tok=String(m.tok||"").slice(0,40);if(!name||!tok)return;
-      let p=S.list.find(x=>x.tok===tok)||S.list.find(x=>!x.mob&&x.name.toLowerCase()===name.toLowerCase()&&!online(x));
-      const init=num(m.init);
-      change(()=>{if(!p)p=add({name,init:m.edit?init:null,tok});else{p.tok=tok;p.name=name;if(m.edit){if(p.id===S.now&&init==null){const id=p.id;if(order().length>1)step();else{S.now=null;S.round=0}}p.init=init}}conns.set(c,p.id)},!p||!!m.edit)}
-    else if(m.t==="pass"){const id=conns.get(c);if(!id||id!==S.now||m.key!==S.key||S.passed)return;
-      change(()=>{if(S.hold)S.passed=true;else step()});if(S.hold&&$("cBeep").checked)sound([660,880])}
-    else if(m.t==="ping")try{c.send({t:"pong"})}catch(e){}}
-  function open(){clearTimeout(timer);peer=newPeer(PRE+S.code);let dead=false;
-    const again=(msg,ms)=>{if(dead)return;dead=true;net(msg);try{peer.destroy()}catch(e){}conns.clear();timer=setTimeout(open,ms)};
-    peer.on("open",()=>{net("");draw()});
-    peer.on("connection",c=>{c.on("data",m=>heard(c,m));const bye=()=>{if(conns.delete(c))draw()};c.on("close",bye);c.on("error",bye)});
-    peer.on("disconnected",()=>{if(!dead){net("Lost the link service. Players already in are fine; reconnecting for new ones.");setTimeout(()=>{if(!dead&&peer.disconnected&&!peer.destroyed)try{peer.reconnect()}catch(e){}},3000)}});
-    peer.on("error",e=>{if(e.type==="unavailable-id")again("Taking this game back. If it's open in another tab, close that one.",4000);else if(e.type!=="peer-unavailable"&&!peer.open&&!conns.size)again("Can't reach the link service. Check the internet. Trying again...",4000)})}
+  function send(){const s=pub();for(const c of conns)if(c.open)try{c.send(s)}catch(e){}for(const r of links)r.send(TOP+S.code+"/s",s)}
+  const mark=id=>{const was=Date.now()-(seen.get(id)||0)<16000;seen.set(id,Date.now());if(!was)draw()};
+  function heard(m){if(!m||typeof m!=="object"||!m.id||done.has(m.id))return;done.add(m.id);if(done.size>500)done.delete(done.values().next().value);
+    const tok=String(m.tok||"").slice(0,40);let p=tok&&S.list.find(x=>x.tok===tok);
+    if(m.t==="hi"){if(p)mark(p.id);send()}
+    else if(m.t==="ping"){if(p)mark(p.id)}
+    else if(m.t==="join"){const name=clean(m.name),pid=String(m.pid||"").slice(0,40);if(!name||!tok||!pid)return;
+      p=p||S.list.find(x=>!x.mob&&x.name.toLowerCase()===name.toLowerCase()&&!online(x));const init=num(m.init);
+      if(p&&!m.edit&&p.tok===tok&&p.pid===pid&&p.name===name){mark(p.id);send();return}
+      change(()=>{if(!p)p=add({name,init:m.edit?init:null,tok,pid});else{p.tok=tok;p.pid=pid;p.name=name;if(m.edit){if(p.id===S.now&&init==null){if(order().length>1)step();else{S.now=null;S.round=0}}p.init=init}}seen.set(p.id,Date.now())},!p||!!m.edit)}
+    else if(m.t==="pass"){if(!p||p.id!==S.now||m.key!==S.key||S.passed)return;mark(p.id);
+      change(()=>{if(S.hold)S.passed=true;else step()});if(S.hold&&$("cBeep").checked)sound([660,880])}}
+  const status=()=>{const n=links.filter(r=>r.up()).length,d=!!(peer&&peer.open);$("dLink").textContent="Link check: direct "+(d?"ready":"off")+", relays "+n+" of "+links.length;
+    net(n||d?(clash>5?"This game looks open in another tab. Close one of them.":""):"Not online yet. Check the internet.")};
+  const links=RELAYS.map(u=>relay(u,TOP+S.code+"/d",heard,()=>{status();send()}));
+  function open(){clearTimeout(timer);let dead=false;peer=newPeer(PRE+S.code);const again=()=>{if(dead)return;dead=true;try{peer.destroy()}catch(e){}status();timer=setTimeout(open,5000)};
+    peer.on("open",()=>{clash=0;status()});
+    peer.on("connection",c=>{c.on("open",()=>{conns.add(c);send()});c.on("data",heard);const bye=()=>conns.delete(c);c.on("close",bye);c.on("error",bye)});
+    peer.on("disconnected",()=>{status();setTimeout(()=>{if(!dead&&peer.disconnected&&!peer.destroyed)try{peer.reconnect()}catch(e){}},3000)});
+    peer.on("error",e=>{if(e.type==="unavailable-id")clash++;if(!peer.open)again()})}
   function draw(){const o=order(),c=cur(),i=o.indexOf(c),nx=c&&o.length>1?o[(i+1)%o.length]:null;
     $("dRound").textContent=c?"Round "+S.round:"Not started";$("dNow").textContent=c?c.name+(c.hidden?" (hidden)":""):"Ready when you are";
     $("dNext").textContent=nx?"Next: "+nx.name+(nx.hidden?" (hidden)":""):"";
@@ -2503,8 +2530,9 @@ function runDM(){
       if(x.mob)b(x.hidden?"Reveal":"Hide",()=>change(()=>x.hidden=!x.hidden));
       b("Remove",()=>change(()=>drop(x.id)),"Remove "+x.name);
       r.append(n,w,t);L.append(r)}}
+  let on="";draw.quiet=()=>{const k=S.list.map(online).join();if(k!==on&&!(document.activeElement&&$("dList").contains(document.activeElement))){on=k;draw()}};
   function hurt(x,s){const v=prompt((s<0?"Damage to ":"Healing for ")+x.name);const n=Math.abs(parseInt(v,10));if(n)change(()=>x.hp=Math.max(0,Math.min(x.max,x.hp+s*n)))}
-  $("bNext").onclick=()=>change(step);$("bUndo").onclick=()=>{if(undo.length){const hold=S.hold,toks=Object.fromEntries(S.list.map(c=>[c.id,c.tok]));S=JSON.parse(undo.pop());S.hold=hold;S.key=rid(8);for(const c of S.list)if(toks[c.id])c.tok=toks[c.id];store.set("init-dm",S);draw();send()}};
+  $("bNext").onclick=()=>change(step);$("bUndo").onclick=()=>{if(undo.length){const hold=S.hold,toks=Object.fromEntries(S.list.map(c=>[c.id,c.tok]));const v=S.v,pids=Object.fromEntries(S.list.map(c=>[c.id,c.pid]));S=JSON.parse(undo.pop());S.v=v;bump();S.hold=hold;S.key=rid(8);for(const c of S.list)if(toks[c.id]){c.tok=toks[c.id];c.pid=pids[c.id]}store.set("init-dm",S);draw();send()}};
   $("cHold").onchange=e=>change(()=>{S.hold=e.target.checked},false);
   $("cBeep").checked=store.get("init-beep")!==false;$("cBeep").onchange=e=>{store.set("init-beep",e.target.checked);if(e.target.checked)sound([660,880])};
   $("bNew").onclick=()=>{if(confirm("Clear all mobs and everyone's initiative?"))change(()=>{S.list=S.list.filter(c=>!c.mob);S.list.forEach(c=>c.init=null);S.now=null;S.round=S.seen=0;S.passed=false})};
@@ -2514,36 +2542,36 @@ function runDM(){
   $("bCopy").onclick=async()=>{try{await navigator.clipboard.writeText(url);$("bCopy").textContent="Copied";setTimeout(()=>$("bCopy").textContent="Copy link",1500)}catch(e){prompt("Copy this link",url)}};
   $("bTv").onclick=()=>window.open(url+"&tv","_blank");
   document.addEventListener("pointerdown",()=>{if(!lock)awake()});
-  show("dm");document.title="DM - Initiative";draw();net("Connecting...");open();setInterval(send,4000)}
+  show("dm");document.title="DM - Initiative";draw();net("Connecting...");open();setInterval(()=>{send();draw.quiet()},4000)}
 
 /* ---------- players and TV: listen to the DM's browser ---------- */
-function link(room,hello,got){let peer,conn,last=Date.now(),timer,n=0;
-  function open(){clearTimeout(timer);const my=++n;try{peer&&peer.destroy()}catch(e){}last=Date.now();peer=newPeer();
-    const again=msg=>{if(my!==n)return;n++;net(msg);timer=setTimeout(open,2500)};
-    peer.on("open",()=>{if(my!==n)return;conn=peer.connect(PRE+room,{reliable:true});
-      conn.on("open",()=>{if(my!==n)return;const h=hello();if(h)conn.send(h);else net("")});
-      conn.on("data",m=>{if(my!==n)return;last=Date.now();if(m&&m.t==="s"){net("");got(m)}});
-      conn.on("close",()=>again("Lost the DM. Reconnecting..."))});
-    peer.on("error",e=>again(e.type==="peer-unavailable"?"Can't find game "+room+". Is the DM's page open?":"Connection trouble. Trying again..."))}
-  net("Connecting...");open();
-  setInterval(()=>{if(conn&&conn.open)try{conn.send({t:"ping"})}catch(e){}if(Date.now()-last>14000)open()},4000);
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-last>6000)open()});
-  return m=>{if(conn&&conn.open){conn.send(m);return true}return false}}
+function link(room,hello,got){let conn,last=0,v=0;const t0=Date.now();
+  const all=m=>{m.id=rid(12);let ok=false;if(conn&&conn.open)try{conn.send(m);ok=true}catch(e){}for(const r of links)ok=r.send(TOP+room+"/d",m)||ok;return ok};
+  const hey=()=>all(hello());
+  const heard=m=>{if(!m||m.t!=="s"||!(m.v>=v))return;v=m.v;last=Date.now();tell();got(m)};
+  const links=RELAYS.map(u=>relay(u,TOP+room+"/s",heard,()=>hey()));
+  function tell(){const up=links.some(r=>r.up())||(conn&&conn.open),gap=Date.now()-(last||t0);
+    net(last&&gap<13000?"":!up&&gap>6000?"This device can't get online. Check its internet.":gap<8000?"Connecting...":"Can't hear game "+room+". Is the DM's page open?")}
+  (function direct(){let over=false,p;try{p=newPeer()}catch(e){return}const again=()=>{if(over)return;over=true;try{p.destroy()}catch(e){}setTimeout(direct,15000)};
+    p.on("open",()=>{const c=p.connect(PRE+room,{reliable:true});setTimeout(()=>{if(!c.open)again()},15000);c.on("open",()=>{conn=c;hey()});c.on("data",heard);c.on("close",again)});p.on("error",again)})();
+  tell();setInterval(()=>{if(Date.now()-last>6000)hey();else{const h=hello();all({t:"ping",tok:h.tok})}tell()},4000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)hey()});
+  return all}
 function rows(L,s){L.textContent="";for(const c of s.list){const r=el("li","c"+(c.id===s.now?" now":c.id===s.next&&s.on?" next":""));r.append(el("span","n",c.init),el("span","w",c.name));L.append(r)}}
 
 function runPlayer(room){
-  const K="init-me-"+room;let me=store.get(K)||{tok:rid(20),name:(store.get("init-name")||""),init:null,in:false},S,edit=false;
+  const K="init-me-"+room;let me=store.get(K)||{tok:rid(20),pid:rid(12),name:(store.get("init-name")||""),init:null,in:false},S,edit=false;if(!me.pid)me.pid=rid(12);
   const form=()=>{$("iName").value=me.name;$("iInit").value=me.init??"";$("pJoin").hidden=me.in&&!edit;$("pGame").hidden=!me.in||edit};
-  const send=link(room,()=>me.in?{t:"join",tok:me.tok,name:me.name,init:me.init,edit:!!me.pend}:null,s=>{S=s;if(s.me&&me.pend){me.pend=false;store.set(K,me)}draw()});
+  const send=link(room,()=>me.in?{t:"join",tok:me.tok,pid:me.pid,name:me.name,init:me.init,edit:!!me.pend}:{t:"hi"},s=>{S=s;s.me=s.ids[me.pid]||null;if(s.me&&me.pend){me.pend=false;store.set(K,me)}draw()});
   $("fJoin").onsubmit=e=>{e.preventDefault();const name=clean($("iName").value);if(!name)return;me.name=name;me.init=num($("iInit").value);const first=!me.in;me.in=true;me.pend=true;edit=false;store.set(K,me);store.set("init-name",name);
-    if(!send({t:"join",tok:me.tok,name,init:me.init,edit:true})&&!first)net("Not connected. It will send when you're back.");awake();form();draw()};
+    if(!send({t:"join",tok:me.tok,pid:me.pid,name,init:me.init,edit:true})&&!first)net("Not connected. It will send when you're back.");awake();form();draw()};
   $("bEdit").onclick=()=>{edit=true;form();$("iInit").focus();$("iInit").select()};
-  $("bPass").onclick=()=>{if(S&&S.key&&send({t:"pass",key:S.key})){$("bPass").disabled=true}};
+  $("bPass").onclick=()=>{if(S&&S.key&&send({t:"pass",tok:me.tok,key:S.key})){$("bPass").disabled=true}};
   function draw(){if(!me.in)return;const mine=S&&S.me&&S.list.find(c=>c.id===S.me);
     if(S&&S.me){if(mine&&!edit){me.init=mine.init;store.set(K,me)}else if(!mine&&!edit){me.init=null;store.set(K,me)}}
     $("pMe").textContent=me.name+(me.init!=null?" ("+me.init+")":"");
     let k="",b="",x="";
-    if(!S||!S.me){b="Joining...";x="Hang on a second."}
+    if(!S||!S.me){b="Joining...";x="Hang on a second. If this doesn't change, check the DM's page is open."}
     else if(!mine){b="Roll initiative";x="Press Change and type in your number."}
     else if(!S.on){b="You're in";x="Waiting for the DM to start."}
     else if(S.now===S.me){k="now";b="Your turn";x="Press the button when you're done."}
@@ -2551,7 +2579,7 @@ function runPlayer(room){
     else{b=S.wait?"Waiting for the DM":(S.list.find(c=>c.id===S.now)||{name:"..."}).name+"'s turn";const o=S.list,n=o.find(c=>c.id===S.next);x=n?"On Deck: "+n.name:""}
     if(S&&S.on&&S.next===S.me&&S.wait)x="Get ready. Waiting for the DM.";
     $("pStat").className="status "+k;$("pBig").textContent=b;$("pSub").textContent=x;$("bPass").hidden=k!=="now";if(k!=="now"||S.key!==draw.key)$("bPass").disabled=false;draw.key=S&&S.key;
-    
+    const sig=k&&k+(S.key||"");
     document.title=k==="now"?"YOUR TURN":k==="next"?"On Deck":"Initiative";
     if(S){$("pRound").textContent=S.on?"Round "+S.round:"Turn order";rows($("pList"),S)}}
   show("play");form();draw()}
@@ -2559,7 +2587,7 @@ function runPlayer(room){
 function runTV(room){show("tv");document.title="Initiative TV";const url=base+"?room="+room;qr($("tvQr"),url);$("tvCode").textContent=room;$("tvNow").textContent="Connecting...";
   $("bFull").onclick=()=>{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});awake()};
   document.addEventListener("fullscreenchange",()=>$("bFull").hidden=!!document.fullscreenElement);awake();
-  link(room,()=>({t:"tv"}),s=>{const f=i=>(s.list.find(c=>c.id===i)||{}).name,big=!s.on?"Roll initiative":s.wait?"The DM is thinking...":f(s.now)||"";
+  link(room,()=>({t:"hi"}),s=>{const f=i=>(s.list.find(c=>c.id===i)||{}).name,big=!s.on?"Roll initiative":s.wait?"The DM is thinking...":f(s.now)||"";
     $("tv").classList.toggle("lobby",!s.on);$("tvRound").textContent=s.on?"Round "+s.round:"";$("tvK").textContent=s.on&&!s.wait?"Now":"";
     $("tvNow").textContent=big;$("tvNow").classList.toggle("long",big.length>11);$("tvNext").textContent=s.on&&s.next?"On Deck: "+f(s.next):"";
     $("tvWait").textContent=s.un.length?"Still to roll: "+s.un.join(", "):"";$("tvList").style.setProperty("--s",Math.min(1,12/Math.max(1,s.list.length)));rows($("tvList"),s)})}
