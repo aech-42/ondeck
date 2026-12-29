@@ -82,6 +82,10 @@ section{margin-bottom:30px}
 .exb{display:inline-flex;align-items:center;gap:.15em;color:var(--k);font-weight:800}.c.now .exb{color:#1c0d00}
 .mtr{display:inline-flex;gap:3px;align-items:center;margin-left:auto}.mtr i{width:.42em;height:1em;border-radius:2px;border:1.5px solid var(--k)}.mtr i.on{background:var(--k)}
 .exh{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;border:1px solid var(--k);border-radius:8px;padding:12px;background:#2a1412}.exh .ic{width:30px;height:30px;color:var(--k)}.exh>div:nth-child(2){flex:1 1 200px}.exh small{display:block;color:var(--dim);line-height:1.35}.lv{display:flex;gap:6px;flex:1 1 290px}.lv button{flex:1;min-width:0;padding:0;min-height:46px}.lv button[aria-pressed=true]{background:var(--k);color:#1c0d00;border-color:var(--k)}
+body.homev:before{display:none}#hLogo{display:flex;align-items:center;gap:4%;line-height:0;margin:12px 0 26px}#mark{flex:1.54 1 0;min-width:0;height:auto}#emb{flex:.71 1 0;aspect-ratio:538/758;background:var(--logo) 50.2% 43.6%/137% auto no-repeat}
+.dsm{display:grid;grid-template-columns:repeat(3,.36em);gap:.14em;flex:none}.dsm i{width:.36em;height:.36em;border-radius:50%;border:.06em solid #49b567}.dsm i.b{border-color:#ef4a3c}.dsm i.on{background:#49b567}.dsm i.b.on{background:#ef4a3c}.c.now .dsm{background:#1c0d00;padding:.16em;border-radius:.2em}
+.deck{width:1.2em;height:1.13em;flex:none;vertical-align:-.2em;--gap:#0a0504}.deck .cd{fill:currentColor;stroke:var(--gap);stroke-width:1.5}.deck .ln{fill:none;stroke:var(--gap);stroke-width:1.2}.deck .dm{fill:var(--gap)}
+.c.next>.deck{color:var(--next)}#pDeck{line-height:0;margin-bottom:10px}#pDeck .deck{width:104px;height:98px;--gap:var(--next)}#tvNext .deck{margin-right:.22em;vertical-align:-.17em}
 /* TV: information first, picture faded behind it. Sizes are set by size() so names and list fill the screen */
 #art{position:absolute;inset:0;z-index:-1}#art div{position:absolute;inset:0;background:#000 center/cover no-repeat;opacity:0;transition:opacity 1.2s}#art div.on{opacity:.28}#art div.fit{background-size:contain}
 body.tvv{overflow:hidden}body.tvv:before{display:none}#tv:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--logo) center/auto 94% no-repeat;opacity:.22}#tv.pic:before{display:none}
@@ -98,10 +102,15 @@ body.tvv{overflow:hidden}body.tvv:before{display:none}#tv:before{content:"";posi
 #tvList .w{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tvList .c.next .w:after{content:""}#tvList .c.next .w,#tvList .c.next .n{color:var(--next)}#tvList .st{font-size:.62em}
 #tv.lobby .l{gap:calc(4*var(--vh))}#tv.lobby #tvJoin{position:static;font-size:calc(5*var(--vh));gap:calc(2*var(--vw))}#tv.lobby #tvJoin .qr{width:calc(42*var(--vh))}
 #fx{position:absolute;inset:0;z-index:-1;overflow:hidden}
-#fx .glow{position:absolute;inset:0;box-shadow:inset 0 0 calc(9*var(--vh)) calc(1.5*var(--vh)) var(--a),inset 0 0 calc(26*var(--vh)) 0 var(--b);opacity:.6}
+#fx .glow{position:absolute;inset:0;opacity:.75;background:linear-gradient(90deg,var(--a),transparent 9%,transparent 91%,var(--b)),linear-gradient(var(--b),transparent 13%,transparent 87%,var(--a))}
 #fx .bit{position:absolute;top:var(--y);width:calc(var(--z)*calc(1*var(--vh)));height:calc(var(--z)*calc(1*var(--vh)));opacity:.2;stroke-width:1.6}
 #tvCond{display:flex;flex-wrap:wrap;gap:calc(1.2*var(--vh)) calc(1*var(--vw))}#tvCond:not(:empty){margin-top:calc(2.2*var(--vh))}
 .bdg{display:flex;align-items:center;gap:.4em;font-size:calc(4.6*var(--vh));line-height:1.1;border:calc(.35*var(--vh)) solid var(--k);border-radius:calc(1.2*var(--vh));background:color-mix(in srgb,var(--k) 22%,#0a0504);padding:.22em .5em;max-width:100%}.bdg .ic{width:1.5em;height:1.5em}.bdg b{display:block}.bdg small{display:block;font-size:.62em;font-weight:500}
+#tv.top #tvK{font-size:calc(8*var(--vh))}#tv.top .nowbox{border-left:calc(1.2*var(--vh)) solid var(--now);padding-left:calc(1.6*var(--vw))}
+.ds{display:flex;flex-wrap:wrap;gap:calc(1.4*var(--vh)) calc(2*var(--vw));width:100%;font-size:calc(4*var(--vh));line-height:1}.dsg{--k:#49b567;display:flex;align-items:center;gap:calc(.9*var(--vh))}.dsg.bad{--k:#ef4a3c}.dsg b{color:var(--k);margin-right:calc(.3*var(--vw))}
+.dsp{width:calc(8.4*var(--vh));height:calc(8.4*var(--vh));border-radius:50%;border:calc(.6*var(--vh)) solid var(--k);background:rgba(10,5,4,.7);display:grid;place-items:center}.dsp.on{background:var(--k);box-shadow:0 0 calc(2.4*var(--vh)) var(--k)}.dsp .ic{width:calc(5.4*var(--vh));height:calc(5.4*var(--vh));color:#fff;stroke-width:2.6}
+#tv.side .ds{font-size:calc(4*var(--vw))}#tv.side .dsp{width:calc(9*var(--vw));height:calc(9*var(--vw))}#tv.side .dsp .ic{width:calc(6*var(--vw));height:calc(6*var(--vw))}
+@media(prefers-reduced-motion:no-preference){.dsp.new{animation:slam .5s cubic-bezier(.2,1.5,.4,1) both}}
 #splash{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle,color-mix(in srgb,var(--k) 34%,#000) 0,rgba(0,0,0,.93) 68%);text-shadow:none}#splash.hit{display:flex}
 #splash .ring{border:calc(1*var(--vh)) solid var(--k);border-radius:50%;padding:calc(4*var(--vh));box-shadow:0 0 calc(9*var(--vh)) var(--k)}#splash .ring .ic{display:block;width:calc(24*var(--vh));height:calc(24*var(--vh));stroke-width:1.7}
 #splash .who{font-size:calc(7*var(--vh));margin-top:calc(3*var(--vh));font-weight:600}#splash .wh{font-size:min(calc(15*var(--vh)),calc(11*var(--vw)));color:var(--k)}
@@ -114,8 +123,9 @@ body.tvv{overflow:hidden}body.tvv:before{display:none}#tv:before{content:"";posi
 @media(prefers-reduced-motion:no-preference){
 #fx .glow{animation:breathe 3.2s ease-in-out infinite}@keyframes breathe{50%{opacity:1}}
 #fx .lids{animation:lids 6s ease-in-out infinite}@keyframes lids{0%,82%,100%{transform:scaleY(1)}90%{transform:scaleY(.86)}}
-#fx .rise{animation:rise var(--t) linear var(--w) infinite}@keyframes rise{from{top:104%;transform:translateX(0)}50%{transform:translateX(calc(3*var(--vh)))}to{top:-16%;transform:translateX(0)}}
-#fx .fall{animation:drop var(--t) ease-in var(--w) infinite}@keyframes drop{from{top:-16%;transform:rotate(0)}to{top:104%;transform:rotate(150deg)}}
+#fx .bit,#fx .glow,#fx .lids{will-change:transform,opacity}#fx .rise,#fx .fall{top:0}
+#fx .rise{animation:rise var(--t) linear var(--w) infinite}@keyframes rise{from{transform:translate(0,calc(104*var(--vh)))}50%{transform:translate(calc(3*var(--vh)),calc(44*var(--vh)))}to{transform:translate(0,calc(-16*var(--vh)))}}
+#fx .fall{animation:drop var(--t) ease-in var(--w) infinite}@keyframes drop{from{transform:translateY(calc(-16*var(--vh))) rotate(0)}to{transform:translateY(calc(104*var(--vh))) rotate(150deg)}}
 #fx .drift{animation:drift var(--t) ease-in-out var(--w) infinite alternate}@keyframes drift{from{transform:translateX(-7vh) rotate(-12deg)}to{transform:translateX(calc(7*var(--vh))) rotate(12deg)}}
 #fx .flick{animation:flick var(--t) ease-in-out var(--w) infinite}@keyframes flick{0%,100%{opacity:.04;transform:scale(.8)}50%{opacity:.32;transform:scale(1.15)}}
 #splash.hit{animation:fadeio 2.6s both}@keyframes fadeio{0%{opacity:0}9%{opacity:1}86%{opacity:1}100%{opacity:0}}
@@ -135,7 +145,7 @@ body.idle{cursor:none}
 <dialog id="cBox" aria-labelledby="cTitle"><div class="row" style="flex-wrap:nowrap"><h2 id="cTitle" style="flex:1"></h2><button id="cDone" class="go">Done</button></div><div id="cList"></div></dialog>
 
 <div id="home" hidden><main>
-  <h1>On Deck</h1>
+  <h1 id="hLogo"><svg id="mark" viewBox="-2 -4 339 220" role="img" aria-label="On Deck"><defs><clipPath id="mk"><path clip-rule="evenodd" d="M14 0H70V86L56 100H0V14ZM25 24V76H45V24ZM79 0H103L125 48V0H149V100H125L103 52V100H79ZM0 112H54L70 128V196L54 212H0ZM25 136V188H40L45 183V141L40 136ZM79 112H143V134H104V151H135V172H104V190H143V212H79ZM166 112H218V135H177V189H218V212H166L152 198V126ZM227 112H252V150L271 112H299L273 161L299 212H270L252 174V212H227Z"/></clipPath></defs><g transform="translate(38 0) skewX(-10)"><g clip-path="url(#mk)" stroke="#000" stroke-width="2.4" stroke-linejoin="round"><path fill="#fbd90b" d="M0 0L54 0L44 44Z"/><path fill="#fbd90b" d="M0 0L44 44L0 66Z"/><path fill="#f68b28" d="M54 0L106 0L93 47Z"/><path fill="#f68b28" d="M54 0L93 47L44 44Z"/><path fill="#fbd90b" d="M106 0L149 0L93 47Z"/><path fill="#fbd90b" d="M149 0L144 47L93 47Z"/><path fill="#fbd90b" d="M149 0L198 0L189 49Z"/><path fill="#fbd90b" d="M149 0L189 49L144 47Z"/><path fill="#fbd90b" d="M198 0L245 0L243 55Z"/><path fill="#f68b28" d="M198 0L243 55L189 49Z"/><path fill="#f68b28" d="M245 0L297 0L297 45Z"/><path fill="#fbd90b" d="M245 0L297 45L243 55Z"/><path fill="#f68b28" d="M0 66L44 44L42 107Z"/><path fill="#fbd90b" d="M0 66L42 107L0 95Z"/><path fill="#fbd90b" d="M44 44L93 47L96 112Z"/><path fill="#fbd90b" d="M44 44L96 112L42 107Z"/><path fill="#fbd90b" d="M93 47L144 47L156 104Z"/><path fill="#fbd90b" d="M93 47L156 104L96 112Z"/><path fill="#f68b28" d="M144 47L189 49L156 104Z"/><path fill="#fbd90b" d="M189 49L188 112L156 104Z"/><path fill="#fbd90b" d="M189 49L243 55L254 103Z"/><path fill="#fbd90b" d="M189 49L254 103L188 112Z"/><path fill="#f1592f" d="M243 55L297 45L297 110Z"/><path fill="#fbd90b" d="M243 55L297 110L254 103Z"/><path fill="#f1592f" d="M0 95L42 107L0 154Z"/><path fill="#f68b28" d="M42 107L59 167L0 154Z"/><path fill="#f1592f" d="M42 107L96 112L106 171Z"/><path fill="#f1592f" d="M42 107L106 171L59 167Z"/><path fill="#f68b28" d="M96 112L156 104L142 160Z"/><path fill="#f1592f" d="M96 112L142 160L106 171Z"/><path fill="#ef4a3c" d="M156 104L188 112L142 160Z"/><path fill="#f68b28" d="M188 112L203 167L142 160Z"/><path fill="#f1592f" d="M188 112L254 103L203 167Z"/><path fill="#f1592f" d="M254 103L245 150L203 167Z"/><path fill="#f1592f" d="M254 103L297 110L245 150Z"/><path fill="#f1592f" d="M297 110L297 162L245 150Z"/><path fill="#f68b28" d="M0 154L59 167L0 212Z"/><path fill="#f68b28" d="M59 167L40 212L0 212Z"/><path fill="#ef4a3c" d="M59 167L106 171L40 212Z"/><path fill="#f68b28" d="M106 171L104 212L40 212Z"/><path fill="#ef4a3c" d="M106 171L142 160L137 212Z"/><path fill="#f68b28" d="M106 171L137 212L104 212Z"/><path fill="#f1592f" d="M142 160L203 167L137 212Z"/><path fill="#ef4a3c" d="M203 167L197 212L137 212Z"/><path fill="#ef4a3c" d="M203 167L245 150L197 212Z"/><path fill="#ef4a3c" d="M245 150L247 212L197 212Z"/><path fill="#ef4a3c" d="M245 150L297 162L247 212Z"/><path fill="#ef4a3c" d="M297 162L297 212L247 212Z"/></g><g transform="translate(254 56) rotate(12)"><rect x="-31" y="-43" width="62" height="86" rx="8" fill="#a83531" stroke="#000" stroke-width="5"/></g><g transform="translate(242 55) rotate(7)"><rect x="-31" y="-43" width="62" height="86" rx="8" fill="#ef4a3c" stroke="#000" stroke-width="5"/></g><g transform="translate(230 53) rotate(2)"><rect x="-31" y="-43" width="62" height="86" rx="8" fill="#f68b28" stroke="#000" stroke-width="5"/></g><g transform="translate(208 48) rotate(-10)"><rect x="-31" y="-43" width="62" height="86" rx="8" fill="#fbd90b" stroke="#000" stroke-width="5"/><rect x="-22" y="-34" width="44" height="68" rx="3" fill="none" stroke="#000" stroke-width="3.4"/><path d="M0-19 13 0 0 19-13 0Z" fill="#000"/></g></g></svg><span id="emb" role="img" aria-label="Hellraisers emblem"></span></h1>
   <section style="margin-top:28px"><h2>Join a game</h2>
     <form id="fCode" class="row" style="margin-top:10px"><input id="iCode" aria-label="Game code" placeholder="Game code" maxlength="8" autocomplete="off" autocapitalize="characters" style="flex:1 1 160px;width:auto"><button class="go">Join</button></form></section>
   <section><h2>Run a game</h2><p class="dim">Use a laptop if you can. This page has to stay open while you play.</p>
@@ -150,7 +160,7 @@ body.idle{cursor:none}
       <button class="go">Ready</button></form></div>
   <div id="pGame" hidden>
     <div class="row"><h2 id="pMe" style="flex:1"></h2><button id="bEdit">Change</button></div>
-    <div id="pStat" class="status" role="status" aria-live="assertive"><div class="big" id="pBig"></div><p id="pSub"></p><button id="bPass" class="wide" hidden>Pass turn</button></div>
+    <div id="pStat" class="status" role="status" aria-live="assertive"><div id="pDeck" hidden></div><div class="big" id="pBig"></div><p id="pSub"></p><button id="bPass" class="wide" hidden>Pass turn</button></div>
     <div id="pDown" hidden></div><div id="pCond"></div><p class="dim" id="pRound"></p><ol id="pList"></ol>
   </div>
 </main></div>
@@ -167,7 +177,7 @@ body.idle{cursor:none}
     <div class="row"><div class="turn"><div class="dim" id="dRound"></div><div class="big" id="dNow"></div><div class="dim" id="dNext"></div></div>
       <button id="bUndo">Undo</button><button id="bNext" class="go"></button></div>
     <div id="dHeld" class="hold" role="status" hidden></div>
-    <div class="row" style="column-gap:28px;row-gap:0"><label class="check"><input type="checkbox" id="cHold">Hold passes until I press Go</label><label class="check"><input type="checkbox" id="cBeep">Beep when a pass is waiting</label></div>
+    <div class="row" style="column-gap:28px;row-gap:0"><label class="check"><input type="checkbox" id="cHold">Hold passes until I press Go</label><label class="check"><input type="checkbox" id="cBeep">Beep when a pass is waiting</label><label class="check"><input type="checkbox" id="cTop">Top of the Round step</label></div>
   </div></div>
   <main><div class="cols">
     <div><h2>Turn order</h2><p class="dim" id="dEmpty"></p><p class="dim" id="dHint" hidden></p><ol id="dList"></ol>
@@ -2493,10 +2503,10 @@ var qrcode = function() {
 </script>
 <script>
 "use strict";
-const VER=12,ART=["Hellraisers logo", "Treetop city", "Desert sunset", "Turtle shell", "River camp", "Night market", "Ocean", "Plain grey", "Fey Maze", "Fey Woods", "L-Space", "The Lost Cause", "Kraken", "Volcano", "The Sticky Floor", "City map", "Floating city", "Steam train", "Doom Slayer"],$=i=>document.getElementById(i), P=new URLSearchParams(location.search), PRE="ttinit-v2-",TOP="ttinit/v2/";
+const VER=16,ART=["Hellraisers logo", "Treetop city", "Desert sunset", "Turtle shell", "River camp", "Night market", "Ocean", "Plain grey", "Fey Maze", "Fey Woods", "L-Space", "The Lost Cause", "Kraken", "Volcano", "The Sticky Floor", "City map", "Floating city", "Steam train", "Doom Slayer"],$=i=>document.getElementById(i), P=new URLSearchParams(location.search), PRE="ttinit-v2-",TOP="ttinit/v2/";
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[b%31]).join("");
-const base=location.href.split(/[?#]/)[0], show=i=>["home","play","tv","dm"].forEach(x=>$(x).hidden=x!==i);
+const base=location.href.split(/[?#]/)[0], show=i=>{["home","play","tv","dm"].forEach(x=>$(x).hidden=x!==i);document.body.classList.toggle("homev",i==="home")};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const net=t=>{$("net").hidden=!t;$("net").textContent=t||""};
 const num=v=>{if(v===""||v==null)return null;const n=Number(v);return Number.isFinite(n)?Math.max(-20,Math.min(99,n)):null};
@@ -2538,12 +2548,14 @@ function runDM(){
   const G=Object.assign({i:0,auto:false,secs:60,rot:180},store.get("init-tv"));let gt;
   const bump=()=>S.v=Math.max(S.v+1,Date.now());
   const order=()=>S.list.filter(c=>c.init!=null).sort((a,b)=>b.init-a.init||a.tie-b.tie);
+  if(S.tops==null)S.tops=true;
+  const atTop=()=>S.now==="top";
   const cur=()=>S.list.find(c=>c.id===S.now);
   const online=c=>Date.now()-(seen.get(c.id)||0)<16000;
-  const change=(f,keep=true)=>{if(keep){undo.push(JSON.stringify(S));if(undo.length>40)undo.shift()}f();const c=cur();if(c&&!c.hidden)S.seen=S.round;bump();store.set("init-dm",S);draw();send()};
+  const change=(f,keep=true)=>{if(keep){undo.push(JSON.stringify(S));if(undo.length>40)undo.shift()}f();const c=cur();if(atTop()||(c&&!c.hidden))S.seen=S.round;bump();store.set("init-dm",S);draw();send()};
   function step(){const o=order();S.passed=false;S.key=rid(8);if(!o.length){S.now=null;S.round=0;return}
-    const i=o.findIndex(c=>c.id===S.now);if(i<0){S.now=o[0].id;S.round=S.round||1}else{const j=(i+1)%o.length;if(j===0)S.round++;S.now=o[j].id}}
-  function drop(id){const o=order();if(S.now===id){if(o.length>1)step();else{S.now=null;S.round=0}}S.list=S.list.filter(c=>c.id!==id)}
+    const i=o.findIndex(c=>c.id===S.now);const head=()=>S.now=S.tops?"top":o[0].id;if(atTop())S.now=o[0].id;else if(i<0){S.round=S.round||1;head()}else if(i+1<o.length)S.now=o[i+1].id;else{S.round++;head()}}
+  function drop(id){const o=order();if(S.now===id){if(o.length>1)step();else{S.now=null;S.round=0}}S.list=S.list.filter(c=>c.id!==id);if(!order().length){S.now=null;S.round=0}}
   function afflict(c,k,on){c.cond=conds(c).filter(x=>x!==k);if(on)c.cond.push(k)}
   function fall(c,on){c.down=on;c.ok=c.bad=0;if(c.ex>=6)c.ex=5}
   function add(c){const n=Object.assign({id:"c"+S.seq,tie:S.seq,hidden:false,mob:false,hp:null,max:null},c);S.seq++;S.list.push(n);return n}
@@ -2551,7 +2563,7 @@ function runDM(){
   function pub(){const o=order(),i=o.findIndex(c=>c.id===S.now),c=o[i],wait=!!c&&(c.hidden||S.passed);let next=null;
     if(c)for(let k=1;k<o.length;k++){const x=o[(i+k)%o.length];if(!x.hidden){next=x.id;break}}
     else if(o.length)next=(o.find(x=>!x.hidden)||{}).id||null;
-    return{t:"s",v:S.v,bg:G.i,rot:G.rot,ids:Object.fromEntries(S.list.filter(x=>x.pid).map(x=>[x.pid,x.id])),on:!!c,wait,now:c&&!wait?c.id:null,key:c&&!wait?S.key:null,next,round:c?(S.seen||1):0,
+    return{t:"s",v:S.v,bg:G.i,rot:G.rot,ids:Object.fromEntries(S.list.filter(x=>x.pid).map(x=>[x.pid,x.id])),on:!!c||atTop(),top:atTop(),wait,now:c&&!wait?c.id:null,key:c&&!wait?S.key:null,next,round:c||atTop()?(S.seen||1):0,
       list:o.filter(x=>!x.hidden).map(x=>({id:x.id,name:x.name,init:x.init,down:!!x.down,ok:x.ok||0,bad:x.bad||0,cond:conds(x),ex:x.ex||0})),un:S.list.filter(x=>x.init==null&&!x.hidden).map(x=>x.name)}}
   function send(){const s=pub();for(const c of conns)if(c.open)try{c.send(s)}catch(e){}for(const r of links)r.send(TOP+S.code+"/s",s)}
   const mark=id=>{const was=Date.now()-(seen.get(id)||0)<16000;seen.set(id,Date.now());if(!was)draw()};
@@ -2579,10 +2591,10 @@ function runDM(){
     peer.on("connection",c=>{c.on("open",()=>{conns.add(c);send()});c.on("data",heard);const bye=()=>conns.delete(c);c.on("close",bye);c.on("error",bye)});
     peer.on("disconnected",()=>{status();setTimeout(()=>{if(!dead&&peer.disconnected&&!peer.destroyed)try{peer.reconnect()}catch(e){}},3000)});
     peer.on("error",e=>{if(e.type==="unavailable-id")clash++;if(!peer.open)again()})}
-  function draw(){pickDraw();const o=order(),c=cur(),i=o.indexOf(c),nx=c&&o.length>1?o[(i+1)%o.length]:null;
-    $("dRound").textContent=c?"Round "+S.round:"Not started";$("dNow").textContent=c?c.name+(c.hidden?" (hidden)":"")+(stat(c)?" ("+stat(c)+")":""):"Ready when you are";
+  function draw(){pickDraw();const o=order(),c=cur(),i=o.indexOf(c),top=atTop(),nx=top?o[0]:c&&o.length>1?(i+1===o.length&&S.tops?{name:"Top of the Round"}:o[(i+1)%o.length]):null;
+    $("dRound").textContent=c||top?"Round "+S.round:"Not started";$("cTop").checked=S.tops;$("dNow").textContent=top?"Top of the Round":c?c.name+(c.hidden?" (hidden)":"")+(stat(c)?" ("+stat(c)+")":""):"Ready when you are";
     $("dNext").textContent=nx?"Next: "+nx.name+(nx.hidden?" (hidden)":""):"";
-    $("bNext").textContent=!c?"Start":S.passed?"Go":stat(c)==="dead"?"Skip":"Next";$("bNext").disabled=!o.length;$("bUndo").disabled=!undo.length;$("cHold").checked=S.hold;
+    $("bNext").textContent=top?"First turn":!c?"Start":S.passed?"Go":stat(c)==="dead"?"Skip":"Next";$("bNext").disabled=!o.length;$("bUndo").disabled=!undo.length;$("cHold").checked=S.hold;
     $("dHeld").hidden=!S.passed;$("dHeld").textContent=S.passed?c.name+" has passed. Press Go when you're ready"+(nx?" for "+nx.name:"")+".":"";
     $("dEmpty").textContent=S.list.length?"":"Nobody yet. Show players the code, or add a mob.";
     $("dHint").hidden=S.hold||!S.list.some(x=>x.hidden);$("dHint").textContent="Tip: turn on Hold passes. Otherwise the pause during a hidden mob's turn gives it away.";
@@ -2601,7 +2613,7 @@ function runDM(){
       r.append(n,w,t);if(x.down&&!x.mob){x.ok=x.ok||0;x.bad=x.bad||0;r.append(saves(x,(k,v)=>change(()=>x[k]=v),x.name+" "))}L.append(r)}}
   let on="";draw.quiet=()=>{const k=S.list.map(online).join();if(k!==on&&!(document.activeElement&&$("dList").contains(document.activeElement))){on=k;draw()}};
   function hurt(x,s){const v=prompt((s<0?"Damage to ":"Healing for ")+x.name);const n=Math.abs(parseInt(v,10));if(n)change(()=>x.hp=Math.max(0,Math.min(x.max,x.hp+s*n)))}
-  $("bNext").onclick=()=>change(step);$("bUndo").onclick=()=>{if(undo.length){const hold=S.hold,toks=Object.fromEntries(S.list.map(c=>[c.id,c.tok]));const v=S.v,pids=Object.fromEntries(S.list.map(c=>[c.id,c.pid]));S=JSON.parse(undo.pop());S.v=v;bump();S.hold=hold;S.key=rid(8);for(const c of S.list)if(toks[c.id]){c.tok=toks[c.id];c.pid=pids[c.id]}store.set("init-dm",S);draw();send()}};
+  $("bNext").onclick=()=>change(step);$("bUndo").onclick=()=>{if(undo.length){const hold=S.hold,tops=S.tops,toks=Object.fromEntries(S.list.map(c=>[c.id,c.tok]));const v=S.v,pids=Object.fromEntries(S.list.map(c=>[c.id,c.pid]));S=JSON.parse(undo.pop());S.v=v;bump();S.hold=hold;S.tops=tops;S.key=rid(8);for(const c of S.list)if(toks[c.id]){c.tok=toks[c.id];c.pid=pids[c.id]}store.set("init-dm",S);draw();send()}};
   function art(i){G.i=(i+ART.length)%ART.length;store.set("init-tv",G);$("gPick").value=G.i;clearInterval(gt);if(G.auto)gt=setInterval(()=>art(G.i+1),G.secs*1000);change(()=>{},false)}
   ART.forEach((n,i)=>$("gPick").append(new Option(n,i)));if(!(G.i>=0&&G.i<ART.length))G.i=0;$("gAuto").checked=G.auto;$("gSecs").value=G.secs;
   const spin=d=>{G.rot=(G.rot+d)%360;store.set("init-tv",G);$("gRotT").textContent={0:"Right way up",90:"On its side, turned right",180:"Upside down",270:"On its side, turned left"}[G.rot];change(()=>{},false)};
@@ -2609,6 +2621,7 @@ function runDM(){
   $("gPrev").onclick=()=>art(G.i-1);$("gNext").onclick=()=>art(G.i+1);$("gPick").onchange=e=>art(+e.target.value);
   $("gAuto").onchange=e=>{G.auto=e.target.checked;art(G.i)};$("gSecs").onchange=e=>{G.secs=+e.target.value;art(G.i)};
   fetch("tv-backgrounds.js?v="+VER,{method:"HEAD"}).then(r=>{if(!r.ok)throw 0}).catch(()=>$("gErr").textContent="The pictures aren't there yet. Upload tv-backgrounds.js next to index.html.");
+  $("cTop").onchange=e=>change(()=>{S.tops=e.target.checked},false);
   $("cHold").onchange=e=>change(()=>{S.hold=e.target.checked},false);
   $("cBeep").checked=store.get("init-beep")!==false;$("cBeep").onchange=e=>{store.set("init-beep",e.target.checked);if(e.target.checked)sound([660,880])};
   $("bNew").onclick=()=>{if(confirm("Clear all mobs, conditions and everyone's initiative?"))change(()=>{S.list=S.list.filter(c=>!c.mob);S.list.forEach(c=>{c.init=null;c.cond=[];fall(c,false)});S.now=null;S.round=S.seen=0;S.passed=false})};
@@ -2634,6 +2647,13 @@ function link(room,hello,got){let conn,last=0,v=0;const t0=Date.now();
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)hey()});
   return all}
 const stat=c=>c&&c.ex>=6?"dead":!c||!c.down?"":c.bad>=3?"dead":c.ok>=3?"stable":"down",STAT={down:"Down",stable:"Stable",dead:"Dead"};
+/* a card on top of the deck */
+function deck(){const N="http://www.w3.org/2000/svg",g=document.createElementNS(N,"svg");g.setAttribute("viewBox","0 0 34 32");g.setAttribute("class","deck");g.setAttribute("aria-hidden","true");
+  const add=(t,a)=>{const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);g.append(e)};
+  for(const[x,y,q]of[[22.5,17.5,14],[19.6,17,8],[16.6,16.4,2],[12.2,15.4,-9]])add("rect",{x:x-8.6,y:y-12,width:17.2,height:24,rx:2.4,transform:"rotate("+q+" "+x+" "+y+")",class:"cd"});
+  add("rect",{x:6.2,y:6,width:12,height:18.8,rx:1,transform:"rotate(-9 12.2 15.4)",class:"ln"});add("path",{d:"M12.2 10.2 15.8 15.4 12.2 20.6 8.6 15.4z",transform:"rotate(-9 12.2 15.4)",class:"dm"});return g}
+const TICK="M4.5 12.5 10 18 20 6.5",SKULL="M12 3a8 8 0 0 0-5 14.2V20.5h10v-3.3A8 8 0 0 0 12 3zM9 11v1.2M15 11v1.2M10.4 20v-2M13.6 20v-2";
+function tally(c){if(stat(c)!=="down")return"";const g=el("span","dsm");g.setAttribute("role","img");g.setAttribute("aria-label",c.ok+" saves, "+c.bad+" fails");for(const[k,x]of[["ok",""],["bad","b"]])for(let n=1;n<=3;n++)g.append(el("i",x+(c[k]>=n?" on":"")));return g}
 function badge(c){const k=stat(c);return k?el("span","st "+k,STAT[k]):""}
 /* three circles each for saves and fails; tap to fill, tap the last one again to clear it */
 function saves(c,set,who){const b=el("div","saves");for(const[k,t]of[["ok","Saves"],["bad","Fails"]]){const g=el("span");for(let n=1;n<=3;n++){const p=el("button","pip "+k);p.type="button";const on=c[k]>=n;p.setAttribute("aria-pressed",on);p.setAttribute("aria-label",who+t.toLowerCase()+" "+n);p.onclick=()=>set(k,c[k]===n?n-1:n);g.append(p)}b.append(el("div","",t),g)}return b}
@@ -2669,12 +2689,12 @@ function pickDraw(){if(!picker.get)return;const c=picker.get(),L=$("cList");if(!
   E.append(icon("ex"),H,R);L.append(E);
   for(const k in CND){const b=el("button","cnd"),x=el("span","");b.type="button";b.dataset.k=k;b.style.setProperty("--k",CND[k][1]);b.setAttribute("aria-pressed",on.includes(k));x.append(el("b","",CND[k][0]),el("small","",CND[k][4]));b.append(icon(k),x);b.onclick=()=>picker.set(k,!on.includes(k));L.append(b);if(k===had)b.focus({preventScroll:true})}}
 $("cDone").onclick=()=>$("cBox").close();$("cBox").addEventListener("close",()=>{picker.get=null});$("cBox").onclick=e=>{if(e.target===$("cBox"))$("cBox").close()};
-function rows(L,s,max=4){L.textContent="";for(const c of s.list){const r=el("li","c"+(c.id===s.now?" now":c.id===s.next&&s.on?" next":""));if(stat(c)==="dead")r.classList.add("dead");r.append(el("span","n",c.init),el("span","w",c.name),icons(c,max),badge(c));L.append(r)}}
+function rows(L,s,max=4){L.textContent="";if(s.top){const t=el("li","c now");t.append(el("span","n","\u2191"),el("span","w","Top of the Round"));L.append(t)}for(const c of s.list){const r=el("li","c"+(c.id===s.now?" now":c.id===s.next&&s.on?" next":""));if(stat(c)==="dead")r.classList.add("dead");r.append(el("span","n",c.init),el("span","w",c.name),r.classList.contains("next")?deck():"",icons(c,max),tally(c),badge(c));L.append(r)}}
 
 function runPlayer(room){
   const K="init-me-"+room;let me=store.get(K)||{tok:rid(20),pid:rid(12),name:(store.get("init-name")||""),init:null,in:false},S,edit=false,lost=0;if(!me.pid)me.pid=rid(12);
   const form=()=>{$("iName").value=me.name;$("iInit").value=me.init??"";$("pJoin").hidden=me.in&&!edit;$("pGame").hidden=!me.in||edit};
-  const send=link(room,()=>me.in?{t:"join",tok:me.tok,pid:me.pid,name:me.name,init:me.init,edit:!!me.pend}:{t:"hi"},s=>{S=s;s.me=s.ids[me.pid]||null;if(s.me&&me.pend){me.pend=false;store.set(K,me)}if(!me.in||s.me||me.pend)lost=0;else{lost=lost||Date.now();if(Date.now()-lost>7000){me.in=false;store.set(K,me);lost=0;$("pOut").hidden=false;form()}else send({t:"join",tok:me.tok,pid:me.pid,name:me.name})}draw()});
+  const send=link(room,()=>me.in?{t:"join",tok:me.tok,pid:me.pid,name:me.name,init:me.init,edit:!!me.pend}:{t:"hi"},s=>{S=s;s.me=s.ids[me.pid]||null;if(s.me&&me.pend){me.pend=false;store.set(K,me)}if(!me.in||s.me||me.pend)lost=0;else{lost=lost||Date.now();if(Date.now()-lost>7000){me.in=false;store.set(K,me);lost=0;$("pOut").hidden=false;form()}else send({t:"join",tok:me.tok,pid:me.pid,name:me.name})}const raw=JSON.stringify(s);if(raw!==draw.raw){draw.raw=raw;draw()}});
   $("fJoin").onsubmit=e=>{e.preventDefault();const name=clean($("iName").value);if(!name)return;me.name=name;me.init=num($("iInit").value);const first=!me.in;me.in=true;me.pend=true;edit=false;$("pOut").hidden=true;lost=0;store.set(K,me);store.set("init-name",name);
     if(!send({t:"join",tok:me.tok,pid:me.pid,name,init:me.init,edit:true})&&!first)net("Not connected. It will send when you're back.");awake();form();draw()};
   $("bEdit").onclick=()=>{edit=true;form();$("iInit").focus();$("iInit").select()};
@@ -2686,17 +2706,18 @@ function runPlayer(room){
     if(!S||!S.me){b="Joining...";x="Hang on a second. If this doesn't change, check the DM's page is open."}
     else if(!mine){b="Roll initiative";x="Press Change and type in your number."}
     else if(!S.on){b="You're in";x="Waiting for the DM to start."}
-    else if(S.now===S.me){k="now";b="Your turn";x=stat(mine)==="down"?"You're down. Roll a death save and mark it below.":stat(mine)==="stable"?"You're stable but out cold. Pass when you're ready.":"Press the button when you're done."}
+    else if(S.now===S.me){k="now";b="Your turn";x=stat(mine)==="down"?"At the start of your turn, roll a death save.":stat(mine)==="stable"?"You're stable but out cold. Pass when you're ready.":"Press the button when you're done."}
     else if(S.next===S.me){k="next";b="On Deck";x="Get ready."}
-    else{b=S.wait?"Waiting for the DM":(S.list.find(c=>c.id===S.now)||{name:"..."}).name+"'s turn";const o=S.list,n=o.find(c=>c.id===S.next);x=n?"On Deck: "+n.name:""}
+    else{b=S.top?"Top of the Round":S.wait?"Waiting for the DM":(S.list.find(c=>c.id===S.now)||{name:"..."}).name+"'s turn";const o=S.list,n=o.find(c=>c.id===S.next);x=n?"On Deck: "+n.name:""}
+    if(S&&S.top&&S.next===S.me)x="You go first. The DM is running the Top of the Round.";
     if(S&&S.on&&S.next===S.me&&S.wait)x="Get ready. Waiting for the DM.";
     const my=stat(mine);if(my==="dead"&&S.on){k="dead";b="You're dead";x=S.now===S.me?"It's your turn. The DM will move things on.":"Only the DM can bring you back."}
     const D=$("pDown"),sig=mine&&!edit?[my,mine.ok,mine.bad].join():"x";if(sig!==draw.sig){draw.sig=sig;D.textContent="";D.hidden=!mine||my==="dead";
       if(!D.hidden){const go=el("button","wide",my?"I'm back up":"I'm down");go.type="button";go.id="bDown";go.onclick=()=>send({t:"down",tok:me.tok,on:!my});
-        if(my)D.append(el("h2","",my==="stable"?"Stable":"Death saves"),el("p","dim",my==="stable"?"Three saves. You're out cold but not dying.":"Three saves and you're stable. Three fails and you're dead."),saves(mine,(k,n)=>send({t:"save",tok:me.tok,k,n}),""));D.append(go)}}
+        if(my)D.append(el("h2","",my==="stable"?"Stable":"Death saves"),el("p","dim",my==="stable"?"Three saves. You're out cold but not dying.":"At the start of your turn, roll a death save. Three saves and you're stable. Three fails and you're dead."),saves(mine,(k,n)=>send({t:"save",tok:me.tok,k,n}),""));D.append(go)}}
     const C=$("pCond"),cs=mine&&!edit&&my!=="dead"?conds(mine).join()+"|"+mine.ex:"";if(cs!==draw.cs){draw.cs=cs;C.textContent="";if(cs){if(mine.ex){const h=el("div","has"),t=el("div","");h.style.setProperty("--k",EXC[mine.ex]);const ic=icon("ex");ic.style.color=EXC[mine.ex];t.append(el("b","","Exhaustion "+mine.ex),el("small","",EXT(mine.ex)));h.append(ic,t,meter(mine.ex));C.append(h)}for(const k of conds(mine)){const h=el("div","has"),t=el("div","");h.style.setProperty("--k",CND[k][1]);t.append(el("b","",CND[k][0]),el("small","",CND[k][4]));h.append(icon(k),t);C.append(h)}
       const go=el("button","wide",conds(mine).length||mine.ex?"Change conditions":"Add a condition");go.type="button";go.id="bCond";go.onclick=()=>pick("Your conditions",()=>S&&S.list.find(c=>c.id===S.me),(k,on)=>send({t:"cond",tok:me.tok,c:k,on}),n=>send({t:"ex",tok:me.tok,n}));C.append(go)}}pickDraw();
-    $("pStat").className="status "+k;$("pBig").textContent=b;$("pSub").textContent=x;$("bPass").hidden=k!=="now";if(k!=="now"||S.key!==draw.key)$("bPass").disabled=false;draw.key=S&&S.key;
+    $("pStat").className="status "+k;$("pBig").textContent=b;if(!$("pDeck").firstChild)$("pDeck").append(deck());$("pDeck").hidden=k!=="next";$("pSub").textContent=x;$("bPass").hidden=k!=="now";if(k!=="now"||S.key!==draw.key)$("bPass").disabled=false;draw.key=S&&S.key;
     
     document.title=k==="now"?"YOUR TURN":k==="next"?"You're On Deck":"On Deck";
     if(S){$("pRound").textContent=S.on?"Round "+S.round:"Turn order";rows($("pList"),S)}}
@@ -2718,14 +2739,18 @@ function runTV(room){show("tv");$("tv").append($("net"));let rot=180;
   document.addEventListener("fullscreenchange",()=>$("bFull").hidden=!!document.fullscreenElement);awake();
   const L=$("art").children;let bg=0,front=0,want=0;
   /* the person whose turn it is: badges by the name, a glow round the screen, and their condition's icons drifting behind */
-  let fxKey="",had=null;const queue=[];let busy=false;
-  function afflictions(s){const c=s.on&&!s.wait?s.list.find(x=>x.id===s.now):null,l=stat(c)==="dead"?[]:conds(c),ex=c&&stat(c)!=="dead"?c.ex||0:0,key=l.length||ex?c.id+l+"|"+ex:"";
+  let fxKey="",had=null,last={};const queue=[];let busy=false;
+  function afflictions(s){const c=s.on&&!s.wait?s.list.find(x=>x.id===s.now):null,l=stat(c)==="dead"?[]:conds(c),ex=c&&stat(c)!=="dead"?c.ex||0:0,ds=!!(c&&c.down),key=l.length||ex||ds?c.id+l+"|"+ex+"|"+(ds?c.ok+"/"+c.bad:""):"";
     if(key!==fxKey){fxKey=key;const B=$("tvCond"),F=$("fx");B.textContent=F.textContent="";
-      for(const k of l){const b=el("div","bdg");b.style.setProperty("--k",CND[k][1]);const t=el("span","");t.append(el("b","",CND[k][0]));if(l.length+(ex?1:0)<2)t.append(el("small","",CND[k][3]));b.append(icon(k),t);B.append(b)}
+      if(ds){const b=el("div","ds "+stat(c));b.setAttribute("role","img");b.setAttribute("aria-label","Death saves: "+c.ok+" saves, "+c.bad+" fails");
+        for(const[k,name,path]of[["ok","Saves",TICK],["bad","Fails",SKULL]]){const g=el("div","dsg "+k);g.append(el("b","",name));for(let n=1;n<=3;n++){const o=el("span","dsp"+(c[k]>=n?" on":"")+(c[k]===n&&last.id===c.id&&last[k]<n?" new":""));if(c[k]>=n){const v=icon("ex");v.firstChild.setAttribute("d",path);v.setAttribute("aria-hidden","true");o.append(v)}g.append(o)}b.append(g)}
+        B.append(b)}
+      last=c?{id:c.id,ok:c.ok,bad:c.bad}:{};
+      for(const k of l){const b=el("div","bdg");b.style.setProperty("--k",CND[k][1]);const t=el("span","");t.append(el("b","",CND[k][0]));if(l.length+(ex?1:0)+(ds?2:0)<2)t.append(el("small","",CND[k][3]));b.append(icon(k),t);B.append(b)}
       if(ex){const b=el("div","tire"),t=el("div","");b.style.setProperty("--k",EXC[ex]);const top=el("div","top");top.append(icon("ex"),el("b","","Exhaustion "+ex),meter(ex));t.append(top,el("small","","d20 tests"));
         const v=el("div","neg","\u2212"+ex*2),sp=el("div","spd");sp.append(el("b","","\u2212"+ex*5+" ft."),el("small","","speed"));b.append(v,t,sp);B.append(b);const lid=el("div","lids");lid.style.setProperty("--l",ex);F.append(lid)}
       if(l.length){const g=el("div","glow"),at=l.map(k=>CND[k][1]);g.style.setProperty("--a",at[0]);g.style.setProperty("--b",at[1]||at[0]);F.append(g);
-        for(let i=0;i<16;i++){const k=l[i%l.length],p=icon(k);p.setAttribute("class","ic bit "+CND[k][2]);p.style.left=(i*37+5)%96+"%";p.style.setProperty("--y",(i*53+9)%84+"%");p.style.setProperty("--z",5+(i*7)%9);p.style.setProperty("--t",7+(i*5)%8+"s");p.style.setProperty("--w",-(i*1.7)+"s");F.append(p)}}}
+        for(let i=0;i<8;i++){const k=l[i%l.length],p=icon(k);p.setAttribute("class","ic bit "+CND[k][2]);p.style.left=(i*37+5)%96+"%";p.style.setProperty("--Y",(i*53+9)%84);p.style.setProperty("--y",(i*53+9)%84+"%");p.style.setProperty("--z",5+(i*7)%9);p.style.setProperty("--t",7+(i*5)%8+"s");p.style.setProperty("--w",-(i*1.7)+"s");F.append(p)}}}
     if(had)for(const x of s.list){const was=had[x.id];if(was)for(const k of conds(x))if(!was.c.includes(k)&&queue.length<4)queue.push([x.name,k,CND[k][0],CND[k][1],""]);if(was&&x.ex>was.ex&&queue.length<4)queue.push([x.name,"ex",x.ex>=6?"Dead":"Exhaustion "+x.ex,EXC[x.ex],x.ex>=6?"from exhaustion":EXT(x.ex)])}
     had=Object.fromEntries(s.list.map(x=>[x.id,{c:conds(x),ex:x.ex||0}]));shout()}
   function shout(){if(busy||!queue.length)return;busy=true;const[n,k,title,col,sub]=queue.shift(),P=$("splash");P.textContent="";const r=el("div","ring");r.append(icon(k));P.style.setProperty("--k",col);if(k==="ex")r.style.color=col;P.append(r,el("div","who",n),el("div","big wh",title),sub?el("div","sub",sub):"");P.className="hit";setTimeout(()=>{P.className="";busy=false;setTimeout(shout,250)},2600)}
@@ -2737,9 +2762,9 @@ function runTV(room){show("tv");$("tv").append($("net"));let rot=180;
   document.addEventListener("pointermove",wake);wake();
   const turn=d=>tell({t:"bg",d});$("tPrev").onclick=()=>turn(-1);$("tNext").onclick=()=>turn(1);
   document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")turn(1);if(e.key==="ArrowLeft")turn(-1)});
-  const tell=link(room,()=>({t:"hi"}),s=>{const f=i=>(s.list.find(c=>c.id===i)||{}).name,big=!s.on?"Roll initiative":s.wait?"The DM is thinking...":f(s.now)||"";
-    $("tv").classList.toggle("lobby",!s.on);document.body.classList.toggle("lob",!s.on);$("tvK").textContent=s.on?"Round "+s.round+({down:", down: roll a death save",stable:", stable",dead:", dead"}[s.wait?"":stat(s.list.find(c=>c.id===s.now))]||""):"";
-    $("tvNow").textContent=big;$("tvNext").textContent=s.on&&s.next?"On Deck: "+f(s.next):"";
+  let same="";const tell=link(room,()=>({t:"hi"}),s=>{const raw=JSON.stringify(s);if(raw===same)return;same=raw;const f=i=>(s.list.find(c=>c.id===i)||{}).name,big=!s.on?"Roll initiative":s.top?"Top of the Round":s.wait?"The DM is thinking...":f(s.now)||"";
+    $("tv").classList.toggle("lobby",!s.on);$("tv").classList.toggle("top",!!s.top);document.body.classList.toggle("lob",!s.on);$("tvK").textContent=s.on?"Round "+s.round:"";
+    $("tvNow").textContent=big;$("tvNext").textContent="";if(s.on&&s.next)$("tvNext").append(deck(),"On Deck: "+f(s.next));
     $("tvWait").textContent=s.un.length?"Still to roll: "+s.un.join(", "):"";rows($("tvList"),s);want=s.bg||0;$("tv").classList.toggle("pic",want>0);afflictions(s);size();paint();if(s.rot!=null&&s.rot!==rot){rot=s.rot;fit()}})}
 
 const room=(P.get("room")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);
