@@ -42,14 +42,14 @@ ol{list-style:none;margin:14px 0;padding:0}
 .status.now{background:var(--now);color:#1c0d00}.status.next{background:var(--next);color:#1c0600}
 .status button{margin-top:18px;font-size:1.3rem;min-height:64px;background:#1c0d00;color:#fff;border-color:#1c0d00}
 /* DM */
-#dm main{max-width:1060px}
+#dm main{max-width:1240px}
 .bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
-.bar>div{max-width:1028px;margin:0 auto}
+.bar>div{max-width:1208px;margin:0 auto}
 .turn{flex:1 1 240px;min-width:0}.turn .big{font-size:1.9rem}
 #bNext{min-width:150px;min-height:60px;font-size:1.25rem}
 .hold{border:2px solid var(--now);border-radius:10px;padding:10px 14px;margin-top:10px;font-weight:600}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px}
-.d{flex-wrap:wrap}.d .w{flex:1 1 150px}.d .t{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.d{flex-wrap:wrap}.d .w{flex:1 1 150px}.d .t{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin-left:auto}.d .mo{width:100%;padding:2px 0 4px}.d .hpx{display:inline-flex;align-items:center;gap:2px;margin-right:4px;white-space:nowrap;font-variant-numeric:tabular-nums}.d .hpx button{min-width:36px;padding:4px 8px}.d .hpx span{min-width:3.6em;text-align:center}.d .mb[aria-expanded=true]{background:var(--ink);color:#1c0d00}#dList .foe .w{color:#ff6b7a}#dList .pal .w{color:#7cc8ff}#dList .now .w{color:#1c0d00}.d .tag,.d .tt{color:var(--dim)}.d .tag.fr{color:#7cc8ff}.d.now .tag,.d.now .tt{color:#1c0d00}
 .d button{padding:4px 11px;min-height:40px;font-size:.95rem;font-weight:500}
 .d.now button{background:#fff6bd;color:#1c0d00;border-color:#8f6a00}
 .d input{width:4.2em;padding:4px 8px;min-height:40px;text-align:right}.d.now input{color:var(--ink)}
@@ -62,6 +62,7 @@ section{margin-bottom:30px}
 #dm .cols>div,#home main,#play main{text-shadow:0 1px 3px #000}
 #dm .cols>div:last-child section,#home section,#pJoin,.new{background:var(--row);border-radius:12px;padding:16px}#home section{margin-bottom:16px}
 .c.now,.status,.go,.d button{text-shadow:none}
+@media(max-width:480px){.d button{padding:4px 8px;font-size:.9rem}.d .t{gap:4px}.d .hpx{margin:0;gap:0}.d .hpx button{min-width:32px;padding:4px}.d .hpx span{min-width:2.8em;font-size:.95rem}}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr);gap:8px}}
 /* down and death saves */
 .st{flex:none;font-size:.78em;font-weight:700;border-radius:4px;padding:1px 8px;background:#8a1f1c;color:#fff;text-shadow:none}.st.stable{background:#2f5d3a}.st.dead{background:#000;border:1px solid #8f7a72}
@@ -142,7 +143,7 @@ body.tvv{overflow:hidden}body.tvv:before{display:none}#tv:before{content:"";posi
 }
 #tv{--mob:#ff3b4f;--turn:var(--mob)}#tvList .ally,#tvNext .ally{--mob:#4fb4ff}#tv.allyturn{--turn:#4fb4ff}.tag.fr{color:#7cc8ff}
 #tvList .npc .w,#tvList .npc .n{color:var(--mob)}#tvList .npc.next .n{color:var(--next)}#tvList .npc.next .w{color:var(--mob)}#tvNext .mobn{color:var(--mob)}
-#tvList .npc.now{background:var(--mob)}#tvList .npc.now .w,#tvList .npc.now .n{color:#1f0005}
+#tvList .mre{opacity:.75}#tvList .mre .w,#tvList .mre .n{color:var(--dim);font-weight:500}#tvList .npc.now{background:var(--mob)}#tvList .npc.now .w,#tvList .npc.now .n{color:#1f0005}
 #tv.mobturn #tvNow{color:var(--turn)}
 #tv.mobturn .rim:not(.soon){--c:var(--turn)}
 #splash{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle,color-mix(in srgb,var(--k) 34%,#000) 0,rgba(0,0,0,.93) 68%);text-shadow:none}#splash.hit{display:flex}
@@ -2541,7 +2542,7 @@ var qrcode = function() {
 </script>
 <script>
 "use strict";
-const VER=27,ART=["Hellraisers logo", "Treetop city", "Desert sunset", "Turtle shell", "River camp", "Night market", "Ocean", "Plain grey", "Fey Maze", "Fey Woods", "L-Space", "The Lost Cause", "Kraken", "Volcano", "The Sticky Floor", "City map", "Floating city", "Steam train", "Doom Slayer"],$=i=>document.getElementById(i), P=new URLSearchParams(location.search), PRE="ttinit-v2-",TOP="ttinit/v2/";
+const VER=28,ART=["Hellraisers logo", "Treetop city", "Desert sunset", "Turtle shell", "River camp", "Night market", "Ocean", "Plain grey", "Fey Maze", "Fey Woods", "L-Space", "The Lost Cause", "Kraken", "Volcano", "The Sticky Floor", "City map", "Floating city", "Steam train", "Doom Slayer"],$=i=>document.getElementById(i), P=new URLSearchParams(location.search), PRE="ttinit-v2-",TOP="ttinit/v2/";
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[b%31]).join("");
 const base=location.href.split(/[?#]/)[0], show=i=>{["home","play","tv","dm"].forEach(x=>$(x).hidden=x!==i);document.body.classList.toggle("homev",i==="home")};
@@ -2653,6 +2654,7 @@ function runDM(){
     peer.on("connection",c=>{c.on("open",()=>{conns.add(c);send()});c.on("data",heard);const bye=()=>conns.delete(c);c.on("close",bye);c.on("error",bye)});
     peer.on("disconnected",()=>{status();setTimeout(()=>{if(!dead&&peer.disconnected&&!peer.destroyed)try{peer.reconnect()}catch(e){}},3000)});
     peer.on("error",e=>{if(e.type==="unavailable-id")clash++;if(!peer.open)again()})}
+  let more=null;
   function draw(){pickDraw();helpDraw();seatDraw();const o=order(),c=cur(),i=o.indexOf(c),top=atTop(),nx=top?o[0]:c&&o.length>1?(i+1===o.length&&S.tops?{name:"Top of the Round"}:o[(i+1)%o.length]):null;
     $("dRound").textContent=c||top?"Round "+S.round:"Not started";$("cTop").checked=S.tops;$("dNow").textContent=top?"Top of the Round":c?c.name+(c.hidden?" (hidden)":"")+((c.help||[]).length?" (advantage)":"")+(stat(c)?" ("+stat(c)+")":""):"Ready when you are";
     $("dNext").textContent=nx?"Next: "+nx.name+(nx.hidden?" (hidden)":""):"";
@@ -2662,22 +2664,26 @@ function runDM(){
     $("dHint").hidden=S.hold||!S.list.some(x=>x.hidden);$("dHint").textContent="Tip: turn on Hold passes. Otherwise the pause during a hidden mob's turn gives it away.";
     const L=$("dList");L.textContent="";
     for(const x of o.concat(S.list.filter(y=>y.init==null))){
-      const r=el("li","c d"+(x===c?" now":"")+(x.hidden?" hid":"")),n=el("input");n.type="number";n.step="any";n.value=x.init??"";n.setAttribute("aria-label",x.name+" initiative");
+      const r=el("li","c d"+(x===c?" now":"")+(x.hidden?" hid":"")+(x.mob?x.ally?" pal":" foe":"")),n=el("input");n.type="number";n.step="any";n.value=x.init??"";n.setAttribute("aria-label",x.name+" initiative");
       n.onchange=()=>{const v=num(n.value);if(v==null&&x.id===S.now)return draw();change(()=>x.init=v)};
       const w=el("div","w",x.name);if(x.hidden)w.append(el("span","tag","hidden"));if(x.mob&&x.ally)w.append(el("span","tag fr","friendly"));if(x.tok&&!online(x))w.append(el("span","tag","offline"));if(x.init==null)w.append(el("span","tag","not rolled"));if(x.down){const g=badge(x);g.style.marginLeft="8px";w.append(g)}w.append(icons(x,14));{const h=helpers(x,S.list);if(h.length)w.append(el("span","tag adv",(x===c?"Advantage: ":"")+"help from "+names(h)))}const tt=total(x);tt.style.marginLeft="10px";w.append(tt);
-      const t=el("div","t"),b=(s,f,a)=>{const e=el("button","",s);e.type="button";if(a)e.setAttribute("aria-label",a);e.onclick=f;t.append(e)};
-      if(x.max!=null){b("-",()=>hurt(x,-1),"Damage "+x.name);t.append(el("span","",x.hp+"/"+x.max+" HP"));b("+",()=>hurt(x,1),"Heal "+x.name)}
-      const k=o.indexOf(x),up=o[k-1];if(k>0&&up.init===x.init)b("\u2191",()=>change(()=>{const q=up.tie;up.tie=x.tie;x.tie=q}),"Move "+x.name+" ahead of "+up.name);
+      /* the everyday buttons sit on the row; the rest open underneath it, one row at a time */
+      const t=el("div","t"),mo=el("div","t mo"),open=more===x.id,b=(s,f,a,to=t)=>{const e=el("button","",s);e.type="button";if(a)e.setAttribute("aria-label",a);e.onclick=f;to.append(e);return e},M=(s,f,a)=>b(s,()=>{more=null;draw();f()},a,mo);
+      if(x.max!=null){const g=el("span","hpx");t.append(g);b("\u2212",()=>hurt(x,-1),"Damage "+x.name,g);g.append(el("span","",x.hp+"/"+x.max));b("+",()=>hurt(x,1),"Heal "+x.name,g)}
       if(x.mob)b(x.hidden?"Reveal":"Hide",()=>change(()=>x.hidden=!x.hidden));
-      if(x.mob)b(x.ally?"Make enemy":"Make friendly",()=>change(()=>x.ally=!x.ally),"Make "+x.name+(x.ally?" an enemy":" friendly"));
-      if(x.mob)b("Make player",()=>change(()=>{x.mob=x.hidden=x.ally=false;x.hp=x.max=null}),"Make "+x.name+" a player");
       if(!x.mob){const k=stat(x);b(k==="dead"?"Revive":k?"Back up":"Down",()=>change(()=>fall(x,k==="dead"?false:!x.down)),(k==="dead"?"Revive ":k?"Get up ":"Down ")+x.name)}
       if(x===c&&!stat(x)&&o.length>1)b("Help",()=>{const id=x.id;helpPick("Who is "+x.name+" helping?",()=>{const f=cur();return f&&f.id===id?{who:order().filter(y=>y!==f&&stat(y)!=="dead").map(y=>({id:y.id,name:y.name+(y.hidden?" (hidden)":""),on:(y.help||[]).includes(id)}))}:null},to=>change(()=>assist(S.list.find(y=>y.id===id),to&&S.list.find(y=>y.id===to))))},"Help from "+x.name);
-      if((x.help||[]).length)b("Clear help",()=>change(()=>x.help=[]),"Clear help on "+x.name);
       if(stat(x)!=="dead")b("Conditions",()=>{const id=x.id;pick(x.name,()=>S.list.find(c=>c.id===id),(k,on)=>change(()=>afflict(S.list.find(c=>c.id===id),k,on)),n=>change(()=>S.list.find(c=>c.id===id).ex=n))},x.name+" conditions");
-      if(!x.mob)b(x.seat?"Seat "+x.seat:"Seat",()=>{const id=x.id;seatPick("Where is "+x.name+" sitting?",()=>{const c=S.list.find(c=>c.id===id);return c&&{seat:c.seat||0,who:sat()}},n=>{seatTill=Math.min(seatTill,Date.now()+3000);change(()=>S.list.find(c=>c.id===id).seat=n,false)},showSeats)},x.name+" seat");
-      b("Remove",()=>change(()=>drop(x.id)),"Remove "+x.name);
-      r.append(n,w,t);if(x.down&&!x.mob){x.ok=x.ok||0;x.bad=x.bad||0;r.append(saves(x,(k,v)=>change(()=>x[k]=v),x.name+" "))}L.append(r)}ckDraw()}
+      if(open){
+      const k=o.indexOf(x),up=o[k-1];if(k>0&&up.init===x.init)M("Move up",()=>change(()=>{const q=up.tie;up.tie=x.tie;x.tie=q}),"Move "+x.name+" ahead of "+up.name);
+      if(x.mob)M(x.ally?"Make enemy":"Make friendly",()=>change(()=>x.ally=!x.ally),"Make "+x.name+(x.ally?" an enemy":" friendly"));
+      if(x.mob)M("Make player",()=>change(()=>{x.mob=x.hidden=x.ally=false;x.hp=x.max=null}),"Make "+x.name+" a player");
+      if(!x.mob)M(x.seat?"Seat "+x.seat:"Seat",()=>{const id=x.id;seatPick("Where is "+x.name+" sitting?",()=>{const c=S.list.find(c=>c.id===id);return c&&{seat:c.seat||0,who:sat()}},n=>{seatTill=Math.min(seatTill,Date.now()+3000);change(()=>S.list.find(c=>c.id===id).seat=n,false)},showSeats)},x.name+" seat");
+      if((x.help||[]).length)M("Clear help",()=>change(()=>x.help=[]),"Clear help on "+x.name);
+      M("Remove",()=>change(()=>drop(x.id)),"Remove "+x.name);
+      }
+      {const e=b(open?"Less":"More",()=>{more=open?null:x.id;draw()},"More for "+x.name);e.classList.add("mb");e.setAttribute("aria-expanded",open)}
+      r.append(n,w,t);if(open)r.append(mo);if(x.down&&!x.mob){x.ok=x.ok||0;x.bad=x.bad||0;r.append(saves(x,(k,v)=>change(()=>x[k]=v),x.name+" "))}L.append(r)}ckDraw()}
   let on="";draw.quiet=()=>{const k=S.list.map(online).join();if(k!==on&&!(document.activeElement&&$("dList").contains(document.activeElement))){on=k;draw()}};
   function hurt(x,s){const v=prompt((s<0?"Damage to ":"Healing for ")+x.name);const n=Math.abs(parseInt(v,10));if(n)change(()=>x.hp=Math.max(0,Math.min(x.max,x.hp+s*n)))}
   $("bNext").onclick=()=>{if(!S.now){K.t={};K.run=null}change(step)};$("bUndo").onclick=()=>{if(undo.length){const hold=S.hold,tops=S.tops,toks=Object.fromEntries(S.list.map(c=>[c.id,c.tok]));const v=S.v,pids=Object.fromEntries(S.list.map(c=>[c.id,c.pid])),seats=Object.fromEntries(S.list.map(c=>[c.id,c.seat]));S=JSON.parse(undo.pop());S.v=v;bump();S.hold=hold;S.tops=tops;S.key=rid(8);for(const c of S.list)c.seat=seats[c.id]||c.seat||0;for(const c of S.list)if(toks[c.id]){c.tok=toks[c.id];c.pid=pids[c.id]}store.set("init-dm",S);draw();send()}};
@@ -2916,10 +2922,13 @@ function runTV(room){show("tv");$("tv").append($("net"));let rot=180;const lit={
   document.addEventListener("pointermove",wake);wake();
   const turn=d=>tell({t:"bg",d});$("tPrev").onclick=()=>turn(-1);$("tNext").onclick=()=>turn(1);
   document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")turn(1);if(e.key==="ArrowLeft")turn(-1)});
+  /* past fourteen, the names would shrink too far to read, so the list follows the turn instead */
+  const MOST=12;function crowd(s){const n=s.list.length;if(!s.on||n<=MOST+2)return rows($("tvList"),s);const at=i=>s.list.findIndex(c=>c.id===i),k=s.top?0:s.now?at(s.now):Math.max(0,at(s.next)-1),a=Math.max(0,Math.min(n-MOST,k-2)),z=n-a-MOST;
+    rows($("tvList"),{...s,list:s.list.slice(a,a+MOST)});const L=$("tvList"),more=(t,q)=>{const e=el("li","c mre");e.append(el("span","n",t),el("span","w",q));return e};if(a)L.prepend(more("\u2191",a+" more above"));if(z)L.append(more("\u2193",z+" more below"))}
   let same="";const tell=link(room,()=>({t:"hi"}),s=>{const raw=JSON.stringify(s);if(raw===same)return;same=raw;const f=i=>(s.list.find(c=>c.id===i)||{}).name,big=!s.on?"Roll initiative":s.top?"Top of the Round":s.wait?"The DM is thinking...":f(s.now)||"";
     $("tv").classList.toggle("lobby",!s.on);$("tv").classList.toggle("top",!!s.top);document.body.classList.toggle("lob",!s.on);$("tvK").textContent=s.on?"Round "+s.round:"";
     {const c=s.wait?null:s.list.find(x=>x.id===s.now),m=!!(s.on&&c&&c.npc);$("tv").classList.toggle("mobturn",m);$("tv").classList.toggle("allyturn",m&&!!c.ally);$("tvNow").textContent=big;}$("tvNext").textContent="";if(s.on&&s.next){const c=s.list.find(x=>x.id===s.next);$("tvNext").append(deck(),"On Deck: ",el("span",c.npc?"mobn"+(c.ally?" ally":""):"",c.name))}
-    $("tvWait").textContent=s.un.length?"Still to roll: "+s.un.join(", "):"";rows($("tvList"),s);want=s.bg||0;$("tv").classList.toggle("pic",want>0);afflictions(s);light(s);size();paint();if(s.rot!=null&&s.rot!==rot){rot=s.rot;fit()}})}
+    $("tvWait").textContent=s.un.length?"Still to roll: "+s.un.join(", "):"";crowd(s);want=s.bg||0;$("tv").classList.toggle("pic",want>0);afflictions(s);light(s);size();paint();if(s.rot!=null&&s.rot!==rot){rot=s.rot;fit()}})}
 
 const room=(P.get("room")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);
 $("fCode").onsubmit=e=>{e.preventDefault();const c=$("iCode").value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(c)location.href=base+"?v="+VER+"&room="+c};
