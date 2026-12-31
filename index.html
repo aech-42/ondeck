@@ -140,11 +140,11 @@ body.tvv{overflow:hidden}body.tvv:before{display:none}#tv:before{content:"";posi
 @media(prefers-reduced-motion:no-preference){.rim{will-change:opacity}.rim:not(.soon){animation:rimp 2.4s ease-in-out infinite}@keyframes rimp{50%{opacity:.6}}
 .glide .rim{will-change:transform,opacity}.rim.soon{animation:rimin .6s ease-out}@keyframes rimin{from{opacity:0}}
 }
-#tv{--mob:#c79bff}
+#tv{--mob:#ff3b4f;--turn:var(--mob)}#tvList .ally,#tvNext .ally{--mob:#4fb4ff}#tv.allyturn{--turn:#4fb4ff}.tag.fr{color:#7cc8ff}
 #tvList .npc .w,#tvList .npc .n{color:var(--mob)}#tvList .npc.next .n{color:var(--next)}#tvList .npc.next .w{color:var(--mob)}#tvNext .mobn{color:var(--mob)}
-#tvList .npc.now{background:var(--mob)}#tvList .npc.now .w,#tvList .npc.now .n{color:#1a0833}
-#tv.mobturn #tvNow{color:var(--mob)}
-#tv.mobturn .rim:not(.soon){--c:#c79bff}
+#tvList .npc.now{background:var(--mob)}#tvList .npc.now .w,#tvList .npc.now .n{color:#1f0005}
+#tv.mobturn #tvNow{color:var(--turn)}
+#tv.mobturn .rim:not(.soon){--c:var(--turn)}
 #splash{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle,color-mix(in srgb,var(--k) 34%,#000) 0,rgba(0,0,0,.93) 68%);text-shadow:none}#splash.hit{display:flex}
 #splash .ring{border:calc(1*var(--vh)) solid var(--k);border-radius:50%;padding:calc(4*var(--vh));box-shadow:0 0 calc(9*var(--vh)) var(--k)}#splash .ring .ic{display:block;width:calc(24*var(--vh));height:calc(24*var(--vh));stroke-width:1.7}
 #splash .who{font-size:calc(7*var(--vh));margin-top:calc(3*var(--vh));font-weight:600}#splash .wh{font-size:min(calc(15*var(--vh)),calc(11*var(--vw)));color:var(--k)}
@@ -223,7 +223,7 @@ body.idle{cursor:none}
     <div><details class="dice" id="dDice"></details><section><h2>Add a mob</h2>
       <form id="fMob" class="add" style="margin-top:10px"><label>Name<input id="mName" maxlength="30" required autocomplete="off"></label>
         <div class="three"><label>Initiative<input id="mInit" type="number" step="any" required></label><label>HP<input id="mHp" type="number" min="1" placeholder="-"></label><label>How many<input id="mQty" type="number" min="1" max="20" value="1"></label></div>
-        <label class="check"><input type="checkbox" id="mHid" checked>Hidden from players</label><label class="check"><input type="checkbox" id="mPl">This is a player without a phone</label><button>Add</button></form></section>
+        <label class="check"><input type="checkbox" id="mHid" checked>Hidden from players</label><button id="mAdd">Add mob</button><button id="mFr" style="grid-column:1/-1">Add friendly mob</button><button id="mPl" value="p" style="grid-column:1/-1">Add as a player without a phone</button></form></section>
       <section><h2>Players join here</h2><div class="code" id="dCode"></div><div class="qr" id="dQr"></div>
         <div class="row" style="margin-top:12px"><button id="bCopy">Copy link</button><button id="bTv">Open TV view</button></div>
         <p class="dim" id="dLink" style="font-size:.9rem"></p><p class="dim" id="dTvUrl" style="overflow-wrap:anywhere;font-size:.9rem"></p></section>
@@ -2541,7 +2541,7 @@ var qrcode = function() {
 </script>
 <script>
 "use strict";
-const VER=24,ART=["Hellraisers logo", "Treetop city", "Desert sunset", "Turtle shell", "River camp", "Night market", "Ocean", "Plain grey", "Fey Maze", "Fey Woods", "L-Space", "The Lost Cause", "Kraken", "Volcano", "The Sticky Floor", "City map", "Floating city", "Steam train", "Doom Slayer"],$=i=>document.getElementById(i), P=new URLSearchParams(location.search), PRE="ttinit-v2-",TOP="ttinit/v2/";
+const VER=27,ART=["Hellraisers logo", "Treetop city", "Desert sunset", "Turtle shell", "River camp", "Night market", "Ocean", "Plain grey", "Fey Maze", "Fey Woods", "L-Space", "The Lost Cause", "Kraken", "Volcano", "The Sticky Floor", "City map", "Floating city", "Steam train", "Doom Slayer"],$=i=>document.getElementById(i), P=new URLSearchParams(location.search), PRE="ttinit-v2-",TOP="ttinit/v2/";
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[b%31]).join("");
 const base=location.href.split(/[?#]/)[0], show=i=>{["home","play","tv","dm"].forEach(x=>$(x).hidden=x!==i);document.body.classList.toggle("homev",i==="home")};
@@ -2600,7 +2600,9 @@ function runDM(){
     if(K.cd){K.cd={len:K.cd.len,left:cdNow(),at:K.paused?null:now,keep:K.cd.keep};if(K.cd.keep?tid!==K.tid&&K.cd.left<=0:tid!==K.tid||S.passed||!tid)K.cd=null}
     K.tid=tid;K.run=c&&!S.passed&&!K.paused&&stat(c)!=="dead"?now:null;store.set("init-clock",K)}
   addEventListener("pagehide",()=>tock());  /* keep the last few seconds when the page is refreshed */
-  const spent=id=>Object.entries(K.t).reduce((n,[k,v])=>n+(k.slice(k.indexOf(":")+1)===id?v:0),0);
+/* finished turns count in whole seconds, so a total and this turn's clock always tick at the same moment */
+  const spent=id=>Object.entries(K.t).reduce((n,[k,v])=>n+(k.slice(k.indexOf(":")+1)!==id?0:k===K.tid?v:Math.floor(v/1000)*1000),0);
+  const part=()=>K.per||K.tot?(K.t[K.tid]||0)%1000:0;
   /* all=true is the DM's own view. Players never get a reading for a hidden mob's turn */
   function reading(all){const c=cur(),show=c&&!S.passed&&(all||!c.hidden);return{n:Date.now(),on:K.on,tot:K.tot,run:!!(show&&K.run),id:show?c.id:null,turn:show&&K.per?K.t[K.tid]||0:null,
     sums:K.on&&K.tot?Object.fromEntries(S.list.filter(x=>all||!x.hidden).map(x=>[x.id,spent(x.id)])):{},cd:K.on&&K.cd?{len:K.cd.len,left:cdNow(),run:!!K.cd.at}:null}}
@@ -2620,7 +2622,7 @@ function runDM(){
     if(c)for(let k=1;k<o.length;k++){const x=o[(i+k)%o.length];if(!x.hidden){next=x.id;break}}
     else if(o.length)next=(o.find(x=>!x.hidden)||{}).id||null;
     return{t:"s",v:S.v,bg:G.i,rot:G.rot,seats:Date.now()<seatTill,ids:Object.fromEntries(S.list.filter(x=>x.pid).map(x=>[x.pid,x.id])),on:!!c||atTop(),top:atTop(),wait,now:c&&!wait?c.id:null,key:c&&!wait?S.key:null,next,round:c||atTop()?(S.seen||1):0,
-      list:o.filter(x=>!x.hidden).map(x=>({id:x.id,name:x.name,init:x.init,down:!!x.down,ok:x.ok||0,bad:x.bad||0,cond:conds(x),ex:x.ex||0,seat:(x.mob?(G.mine?DMS:0):x.seat)||0,npc:!!x.mob,help:helpers(x,S.list).filter(h=>!h.hidden).map(h=>h.id)})),un:S.list.filter(x=>x.init==null&&!x.hidden).map(x=>x.name)}}
+      list:o.filter(x=>!x.hidden).map(x=>({id:x.id,name:x.name,init:x.init,down:!!x.down,ok:x.ok||0,bad:x.bad||0,cond:conds(x),ex:x.ex||0,seat:(x.mob?(G.mine?DMS:0):x.seat)||0,npc:!!x.mob,ally:!!(x.mob&&x.ally),help:helpers(x,S.list).filter(h=>!h.hidden).map(h=>h.id)})),un:S.list.filter(x=>x.init==null&&!x.hidden).map(x=>x.name)}}
   function send(){tock();ckSet(reading(true));const s=pub();s.ck=reading(false);for(const c of conns)if(c.open)try{c.send(s)}catch(e){}for(const r of links)r.send(TOP+S.code+"/s",s)}
   const mark=id=>{const was=Date.now()-(seen.get(id)||0)<16000;seen.set(id,Date.now());if(!was)draw()};
   function heard(m){if(!m||typeof m!=="object"||!m.id||done.has(m.id))return;done.add(m.id);if(done.size>500)done.delete(done.values().next().value);
@@ -2662,11 +2664,13 @@ function runDM(){
     for(const x of o.concat(S.list.filter(y=>y.init==null))){
       const r=el("li","c d"+(x===c?" now":"")+(x.hidden?" hid":"")),n=el("input");n.type="number";n.step="any";n.value=x.init??"";n.setAttribute("aria-label",x.name+" initiative");
       n.onchange=()=>{const v=num(n.value);if(v==null&&x.id===S.now)return draw();change(()=>x.init=v)};
-      const w=el("div","w",x.name);if(x.hidden)w.append(el("span","tag","hidden"));if(x.tok&&!online(x))w.append(el("span","tag","offline"));if(x.init==null)w.append(el("span","tag","not rolled"));if(x.down){const g=badge(x);g.style.marginLeft="8px";w.append(g)}w.append(icons(x,14));{const h=helpers(x,S.list);if(h.length)w.append(el("span","tag adv",(x===c?"Advantage: ":"")+"help from "+names(h)))}const tt=total(x);tt.style.marginLeft="10px";w.append(tt);
+      const w=el("div","w",x.name);if(x.hidden)w.append(el("span","tag","hidden"));if(x.mob&&x.ally)w.append(el("span","tag fr","friendly"));if(x.tok&&!online(x))w.append(el("span","tag","offline"));if(x.init==null)w.append(el("span","tag","not rolled"));if(x.down){const g=badge(x);g.style.marginLeft="8px";w.append(g)}w.append(icons(x,14));{const h=helpers(x,S.list);if(h.length)w.append(el("span","tag adv",(x===c?"Advantage: ":"")+"help from "+names(h)))}const tt=total(x);tt.style.marginLeft="10px";w.append(tt);
       const t=el("div","t"),b=(s,f,a)=>{const e=el("button","",s);e.type="button";if(a)e.setAttribute("aria-label",a);e.onclick=f;t.append(e)};
       if(x.max!=null){b("-",()=>hurt(x,-1),"Damage "+x.name);t.append(el("span","",x.hp+"/"+x.max+" HP"));b("+",()=>hurt(x,1),"Heal "+x.name)}
       const k=o.indexOf(x),up=o[k-1];if(k>0&&up.init===x.init)b("\u2191",()=>change(()=>{const q=up.tie;up.tie=x.tie;x.tie=q}),"Move "+x.name+" ahead of "+up.name);
       if(x.mob)b(x.hidden?"Reveal":"Hide",()=>change(()=>x.hidden=!x.hidden));
+      if(x.mob)b(x.ally?"Make enemy":"Make friendly",()=>change(()=>x.ally=!x.ally),"Make "+x.name+(x.ally?" an enemy":" friendly"));
+      if(x.mob)b("Make player",()=>change(()=>{x.mob=x.hidden=x.ally=false;x.hp=x.max=null}),"Make "+x.name+" a player");
       if(!x.mob){const k=stat(x);b(k==="dead"?"Revive":k?"Back up":"Down",()=>change(()=>fall(x,k==="dead"?false:!x.down)),(k==="dead"?"Revive ":k?"Get up ":"Down ")+x.name)}
       if(x===c&&!stat(x)&&o.length>1)b("Help",()=>{const id=x.id;helpPick("Who is "+x.name+" helping?",()=>{const f=cur();return f&&f.id===id?{who:order().filter(y=>y!==f&&stat(y)!=="dead").map(y=>({id:y.id,name:y.name+(y.hidden?" (hidden)":""),on:(y.help||[]).includes(id)}))}:null},to=>change(()=>assist(S.list.find(y=>y.id===id),to&&S.list.find(y=>y.id===to))))},"Help from "+x.name);
       if((x.help||[]).length)b("Clear help",()=>change(()=>x.help=[]),"Clear help on "+x.name);
@@ -2692,13 +2696,13 @@ function runDM(){
   const kDraw=()=>{$("kOn").checked=K.on;$("kTot").checked=K.tot;$("kPer").checked=K.per;$("dClock").hidden=!K.on;$("kPause").textContent=K.paused?"Resume clock":"Pause clock"};
   const kSet=f=>{tock();f();kDraw();send();ckDraw()};
   $("kOn").onchange=e=>kSet(()=>{K.on=e.target.checked;if(!K.on){K.cd=null;K.paused=false}});$("kTot").onchange=e=>kSet(()=>K.tot=e.target.checked);
-  $("kPer").onchange=e=>kSet(()=>K.per=e.target.checked);$("kLong").onclick=()=>kSet(()=>{const n=$("kMin").value*60000;K.cd={len:n,left:n,at:K.paused?null:Date.now(),keep:true}});
+  $("kPer").onchange=e=>kSet(()=>K.per=e.target.checked);$("kLong").onclick=()=>kSet(()=>{const n=$("kMin").value*60000;K.cd={len:n,left:n-part(),at:K.paused?null:Date.now(),keep:true}});
   $("kPause").onclick=()=>kSet(()=>{K.paused=!K.paused;if(K.cd){K.cd.left=cdNow();K.cd.at=K.paused?null:Date.now()}});$("kStop").onclick=()=>kSet(()=>K.cd=null);
-  document.querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>kSet(()=>{if(S.now&&!S.passed)K.cd={len:b.dataset.cd*1000,left:b.dataset.cd*1000,at:K.paused?null:Date.now()}}));
+  document.querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>kSet(()=>{if(S.now&&!S.passed)K.cd={len:b.dataset.cd*1000,left:b.dataset.cd*1000-part(),at:K.paused?null:Date.now()}}));
   kDraw();
   $("bNew").onclick=()=>{if(confirm("Clear all mobs, conditions and everyone's initiative?"))change(()=>{S.list=S.list.filter(c=>!c.mob);S.list.forEach(c=>{c.init=null;c.cond=[];c.help=[];fall(c,false)});S.now=null;S.round=S.seen=0;S.passed=false;K.t={};K.run=null;if(K.cd&&!K.cd.keep)K.cd=null})};
-  $("fMob").onsubmit=e=>{e.preventDefault();const name=clean($("mName").value),init=num($("mInit").value),hp=parseInt($("mHp").value,10)||null,q=Math.max(1,Math.min(20,parseInt($("mQty").value,10)||1));if(!name||init==null)return;
-    change(()=>{for(let k=1;k<=q;k++)add($("mPl").checked?{name:q>1?name.slice(0,27)+" "+k:name,init}:{name:q>1?name.slice(0,27)+" "+k:name,init,mob:true,hidden:$("mHid").checked,hp,max:hp})});$("mPl").checked=false;$("mName").value="";$("mHp").value="";$("mQty").value=1;$("mName").focus()};
+  $("fMob").onsubmit=e=>{e.preventDefault();const by=e.submitter?e.submitter.id:"",pl=by==="mPl",name=clean($("mName").value),init=num($("mInit").value),hp=parseInt($("mHp").value,10)||null,q=Math.max(1,Math.min(20,parseInt($("mQty").value,10)||1));if(!name||init==null)return;
+    change(()=>{for(let k=1;k<=q;k++)add(pl?{name:q>1?name.slice(0,27)+" "+k:name,init}:{name:q>1?name.slice(0,27)+" "+k:name,init,mob:true,ally:by==="mFr",hidden:$("mHid").checked,hp,max:hp})});$("mName").value="";$("mHp").value="";$("mQty").value=1;$("mName").focus()};
   const url=base+"?v="+VER+"&room="+S.code;$("dCode").textContent=S.code;qr($("dQr"),url);$("dTvUrl").textContent="TV address: "+url+"&tv";
   $("bCopy").onclick=async()=>{try{await navigator.clipboard.writeText(url);$("bCopy").textContent="Copied";setTimeout(()=>$("bCopy").textContent="Copy link",1500)}catch(e){prompt("Copy this link",url)}};
   $("bTv").onclick=()=>window.open(url+"&tv","_blank");
@@ -2812,7 +2816,7 @@ function helpDraw(){if(!helpFor)return;const o=helpFor.get(),L=$("hList");if(!o)
   for(const x of o.who)add(x.id,x.name,x.on);if(o.who.some(x=>x.on))add(null,"Don't help anyone",false)}
 $("hDone").onclick=()=>$("hBox").close();$("hBox").addEventListener("close",()=>{helpFor=null});$("hBox").onclick=e=>{if(e.target===$("hBox"))$("hBox").close()};
 $("cDone").onclick=()=>$("cBox").close();$("cBox").addEventListener("close",()=>{picker.get=null});$("cBox").onclick=e=>{if(e.target===$("cBox"))$("cBox").close()};
-function rows(L,s,max=4){L.textContent="";if(s.top){const t=el("li","c now");t.append(el("span","n","\u2191"),el("span","w","Top of the Round"));L.append(t)}for(const c of s.list){const r=el("li","c"+(c.id===s.now?" now":c.id===s.next&&s.on?" next":""));if(stat(c)==="dead")r.classList.add("dead");if(c.npc)r.classList.add("npc");r.append(el("span","n",c.init),el("span","w",c.name),r.classList.contains("next")?deck():"",icons(c,max),tally(c),badge(c),total(c));L.append(r)}ckDraw()}
+function rows(L,s,max=4){L.textContent="";if(s.top){const t=el("li","c now");t.append(el("span","n","\u2191"),el("span","w","Top of the Round"));L.append(t)}for(const c of s.list){const r=el("li","c"+(c.id===s.now?" now":c.id===s.next&&s.on?" next":""));if(stat(c)==="dead")r.classList.add("dead");if(c.npc)r.classList.add("npc");if(c.ally)r.classList.add("ally");r.append(el("span","n",c.init),el("span","w",c.name),r.classList.contains("next")?deck():"",icons(c,max),tally(c),badge(c),total(c));L.append(r)}ckDraw()}
 function total(c){const t=el("span","tt");t.dataset.id=c.id;return t}
 
 function runPlayer(room){
@@ -2914,7 +2918,7 @@ function runTV(room){show("tv");$("tv").append($("net"));let rot=180;const lit={
   document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")turn(1);if(e.key==="ArrowLeft")turn(-1)});
   let same="";const tell=link(room,()=>({t:"hi"}),s=>{const raw=JSON.stringify(s);if(raw===same)return;same=raw;const f=i=>(s.list.find(c=>c.id===i)||{}).name,big=!s.on?"Roll initiative":s.top?"Top of the Round":s.wait?"The DM is thinking...":f(s.now)||"";
     $("tv").classList.toggle("lobby",!s.on);$("tv").classList.toggle("top",!!s.top);document.body.classList.toggle("lob",!s.on);$("tvK").textContent=s.on?"Round "+s.round:"";
-    {const c=s.wait?null:s.list.find(x=>x.id===s.now),m=!!(s.on&&c&&c.npc);$("tv").classList.toggle("mobturn",m);$("tvNow").textContent=big;}$("tvNext").textContent="";if(s.on&&s.next){const c=s.list.find(x=>x.id===s.next);$("tvNext").append(deck(),"On Deck: ",el("span",c.npc?"mobn":"",c.name))}
+    {const c=s.wait?null:s.list.find(x=>x.id===s.now),m=!!(s.on&&c&&c.npc);$("tv").classList.toggle("mobturn",m);$("tv").classList.toggle("allyturn",m&&!!c.ally);$("tvNow").textContent=big;}$("tvNext").textContent="";if(s.on&&s.next){const c=s.list.find(x=>x.id===s.next);$("tvNext").append(deck(),"On Deck: ",el("span",c.npc?"mobn"+(c.ally?" ally":""):"",c.name))}
     $("tvWait").textContent=s.un.length?"Still to roll: "+s.un.join(", "):"";rows($("tvList"),s);want=s.bg||0;$("tv").classList.toggle("pic",want>0);afflictions(s);light(s);size();paint();if(s.rot!=null&&s.rot!==rot){rot=s.rot;fit()}})}
 
 const room=(P.get("room")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);
