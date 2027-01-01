@@ -75,7 +75,7 @@ section{margin-bottom:30px}
 /* conditions */
 .ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
 .ics{display:inline-flex;gap:.25em;align-items:center;flex:none}.c.now .ic{color:#1c0d00!important}.d .ics{margin-left:10px}
-#cBox,#hBox,#sBox{width:min(720px,94vw);max-height:88vh;border:1px solid var(--line);border-radius:14px;background:#140908;color:var(--ink);padding:0 16px 16px;overflow:auto}#cBox::backdrop,#hBox::backdrop,#sBox::backdrop{background:rgba(0,0,0,.75)}#cBox>.row,#hBox>.row,#sBox>.row{position:sticky;top:0;background:#140908;padding:14px 0 10px}
+#cBox,#hBox,#sBox,#kBox{width:min(720px,94vw);max-height:88vh;border:1px solid var(--line);border-radius:14px;background:#140908;color:var(--ink);padding:0 16px 16px;overflow:auto}#cBox::backdrop,#hBox::backdrop,#sBox::backdrop,#kBox::backdrop{background:rgba(0,0,0,.75)}#cBox>.row,#hBox>.row,#sBox>.row{position:sticky;top:0;background:#140908;padding:14px 0 10px}
 #cList{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
 .cnd{display:flex;gap:12px;align-items:flex-start;text-align:left;font-weight:400;padding:10px 12px}.cnd .ic{width:28px;height:28px;margin-top:2px}.cnd b{display:block}.cnd small{display:block;color:var(--dim);font-size:.85rem;line-height:1.35}
 .cnd[aria-pressed=true]{border-color:var(--k);box-shadow:inset 0 0 0 1px var(--k);background:color-mix(in srgb,var(--k) 20%,#140908)}.cnd[aria-pressed=true] small{color:var(--ink)}
@@ -87,7 +87,8 @@ body.homev:before{display:none}#hLogo{display:flex;align-items:center;gap:4%;lin
 .dsm{display:grid;grid-template-columns:repeat(3,.36em);gap:.14em;flex:none}.dsm i{width:.36em;height:.36em;border-radius:50%;border:.06em solid #49b567}.dsm i.b{border-color:#ef4a3c}.dsm i.on{background:#49b567}.dsm i.b.on{background:#ef4a3c}.c.now .dsm{background:#1c0d00;padding:.16em;border-radius:.2em}
 .deck{width:1.2em;height:1.13em;flex:none;vertical-align:-.2em;--gap:#0a0504}.deck .cd{fill:currentColor;stroke:var(--gap);stroke-width:1.5}.deck .ln{fill:none;stroke:var(--gap);stroke-width:1.2}.deck .dm{fill:var(--gap)}
 .c.next>.deck{color:var(--next)}#pDeck{line-height:0;margin-bottom:10px}#pDeck .deck{width:104px;height:98px;--gap:var(--next)}#tvNext .deck{margin-right:.22em;vertical-align:-.17em}
-#hBox,#sBox{width:min(440px,94vw)}#sMap{display:grid;gap:8px;grid-template:"s9 d d d s1" 74px "s8 t t t s2" 96px "s7 s6 s5 s4 s3" 74px/1fr 1fr 1fr 1fr 1fr}#sMap .dmx{grid-area:d;border:1px dashed var(--line);border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:1.2rem;color:var(--dim)}#sMap .scr{grid-area:t;border:3px solid var(--line);border-radius:8px;display:grid;place-items:center;color:var(--dim);background:#000}#sMap button{padding:2px;min-width:0;font-size:1.4rem;line-height:1.1;overflow:hidden}#sMap small{display:block;font-size:.68rem;font-weight:500;overflow:hidden;text-overflow:ellipsis}#sMap button[aria-pressed=true]{background:var(--now);color:#1c0d00;border-color:var(--now)}#hList{display:grid;gap:8px}#hList button{font-weight:600;font-size:1.1rem}
+#fList{list-style:none;margin:8px 0 0;padding:0}#fList li{padding:10px 0;border-top:1px solid var(--line)}#fList b{display:block;overflow-wrap:anywhere}#fList small{display:block;color:var(--dim);margin:2px 0 8px;overflow-wrap:anywhere}#fList div{display:flex;gap:6px}
+#hBox,#sBox,#kBox{width:min(440px,94vw)}#sMap{display:grid;gap:8px;grid-template:"s9 d d d s1" 74px "s8 t t t s2" 96px "s7 s6 s5 s4 s3" 74px/1fr 1fr 1fr 1fr 1fr}#sMap .dmx{grid-area:d;border:1px dashed var(--line);border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:1.2rem;color:var(--dim)}#sMap .scr{grid-area:t;border:3px solid var(--line);border-radius:8px;display:grid;place-items:center;color:var(--dim);background:#000}#sMap button{padding:2px;min-width:0;font-size:1.4rem;line-height:1.1;overflow:hidden}#sMap small{display:block;font-size:.68rem;font-weight:500;overflow:hidden;text-overflow:ellipsis}#sMap button[aria-pressed=true]{background:var(--now);color:#1c0d00;border-color:var(--now)}#hList{display:grid;gap:8px}#hList button{font-weight:600;font-size:1.1rem}
 #pAdv{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;text-align:left;margin-top:16px;padding:12px 14px;border-radius:10px;background:#06281f;color:#eafff7;border:2px solid #5fe3b6}#pAdv .ic{width:40px;height:40px}#pAdv b{display:block;font-size:1.25rem;line-height:1.2}#pAdv>div{flex:1;min-width:0}.status #pAdv button{flex:1 1 100%}.status #pAdv button,.status #bHelp{margin:0;min-height:46px;font-size:1rem}.status #bHelp{margin-top:10px;background:transparent;color:inherit;border:2px solid currentColor}.status #pAdv button{background:#5fe3b6;color:#06281f;border:0}.tag.adv{background:#06281f;color:#5fe3b6;border-color:#5fe3b6}
 /* dice */
 .dice{background:var(--row);border-radius:12px;margin:0 0 14px}#dDice{margin-bottom:24px}.dice summary{padding:12px 16px;font-weight:700;font-size:1.15rem;cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:52px}.dice summary::-webkit-details-marker{display:none}.dice summary:after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg)}.dice[open] summary:after{transform:rotate(-135deg)}
@@ -180,6 +181,7 @@ body.idle{cursor:none}
 <dialog id="cBox" aria-labelledby="cTitle"><div class="row" style="flex-wrap:nowrap"><h2 id="cTitle" style="flex:1"></h2><button id="cDone" class="go">Done</button></div><div id="cList"></div></dialog>
 
 <dialog id="sBox" aria-labelledby="sTitle"><div class="row" style="flex-wrap:nowrap"><h2 id="sTitle" style="flex:1"></h2><button id="sDone">Cancel</button></div><p class="dim" style="margin-top:0">Look at the TV. Numbers are showing round its edge. Tap the one nearest to where you sit.</p><div id="sMap"></div><button id="sNone" class="wide" style="margin-top:12px">Clear seat</button></dialog>
+<dialog id="kBox" aria-labelledby="kTitle"><div class="row" style="padding-top:16px"><h2 id="kTitle" style="flex:1"></h2></div><p style="margin:0">Roll a Constitution save. It needs <b id="kDc" style="font-size:1.6rem;color:#ffdc0c"></b> or more.</p><div class="row" style="margin-top:14px"><button id="kKept" class="go">Kept it</button><button id="kLost">Lost it</button></div></dialog>
 <dialog id="hBox" class="box" aria-labelledby="hTitle"><div class="row" style="flex-wrap:nowrap"><h2 id="hTitle" style="flex:1"></h2><button id="hDone">Cancel</button></div><p class="dim" style="margin-top:0">They get advantage on one attack or ability check on their turn.</p><div id="hList"></div></dialog>
 
 <div id="home" hidden><main>
@@ -225,6 +227,8 @@ body.idle{cursor:none}
       <form id="fMob" class="add" style="margin-top:10px"><label>Name<input id="mName" maxlength="30" required autocomplete="off"></label>
         <div class="three"><label>Initiative<input id="mInit" type="number" step="any" required></label><label>HP<input id="mHp" type="number" min="1" placeholder="-"></label><label>How many<input id="mQty" type="number" min="1" max="20" value="1"></label></div>
         <label class="check"><input type="checkbox" id="mHid" checked>Hidden from players</label><button id="mAdd">Add mob</button><button id="mFr" style="grid-column:1/-1">Add friendly mob</button><button id="mPl" value="p" style="grid-column:1/-1">Add as a player without a phone</button></form></section>
+      <section><h2>Saved fights</h2><p class="dim" id="fNone" style="font-size:.9rem">Add some mobs, then save them here to use another day.</p><label class="check" id="fHidL"><input type="checkbox" id="fHid" checked>Load them hidden</label><ul id="fList"></ul>
+        <button id="fSave" class="wide" style="margin-top:10px">Save the mobs in the list</button></section>
       <section><h2>Players join here</h2><div class="code" id="dCode"></div><div class="qr" id="dQr"></div>
         <div class="row" style="margin-top:12px"><button id="bCopy">Copy link</button><button id="bTv">Open TV view</button></div>
         <p class="dim" id="dLink" style="font-size:.9rem"></p><p class="dim" id="dTvUrl" style="overflow-wrap:anywhere;font-size:.9rem"></p></section>
@@ -2542,7 +2546,7 @@ var qrcode = function() {
 </script>
 <script>
 "use strict";
-const VER=29,ART=["Hellraisers logo", "Treetop city", "Desert sunset", "Turtle shell", "River camp", "Night market", "Ocean", "Plain grey", "Fey Maze", "Fey Woods", "L-Space", "The Lost Cause", "Kraken", "Volcano", "The Sticky Floor", "City map", "Floating city", "Steam train", "Doom Slayer"],$=i=>document.getElementById(i), P=new URLSearchParams(location.search), PRE="ttinit-v2-",TOP="ttinit/v2/";
+const VER=30,ART=["Hellraisers logo", "Treetop city", "Desert sunset", "Turtle shell", "River camp", "Night market", "Ocean", "Plain grey", "Fey Maze", "Fey Woods", "L-Space", "The Lost Cause", "Kraken", "Volcano", "The Sticky Floor", "City map", "Floating city", "Steam train", "Doom Slayer"],$=i=>document.getElementById(i), P=new URLSearchParams(location.search), PRE="ttinit-v2-",TOP="ttinit/v2/";
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[b%31]).join("");
 const base=location.href.split(/[?#]/)[0], show=i=>{["home","play","tv","dm"].forEach(x=>$(x).hidden=x!==i);document.body.classList.toggle("homev",i==="home")};
@@ -2593,7 +2597,7 @@ function runDM(){
   const atTop=()=>S.now==="top";
   const cur=()=>S.list.find(c=>c.id===S.now);
   const online=c=>Date.now()-(seen.get(c.id)||0)<16000;
-  const change=(f,keep=true)=>{if(keep){undo.push(JSON.stringify(S));if(undo.length>40)undo.shift()}f();const c=cur();if(atTop()||(c&&!c.hidden))S.seen=S.round;bump();store.set("init-dm",S);draw();send()};
+  const change=(f,keep=true)=>{if(keep){undo.push(JSON.stringify(S));if(undo.length>40)undo.shift()}f();for(const x of S.list)if(conds(x).includes("concentration")&&outOf(x))x.cond=x.cond.filter(k=>k!=="concentration");const c=cur();if(atTop()||(c&&!c.hidden))S.seen=S.round;bump();store.set("init-dm",S);draw();send()};
   const K=Object.assign({on:false,tot:true,per:true,paused:false,t:{},tid:"",run:null,cd:null},store.get("init-clock"));K.run=null;if(K.cd)K.cd.at=null;
   const cdNow=()=>K.cd?Math.max(0,K.cd.left-(K.cd.at?Date.now()-K.cd.at:0)):0;
   function tock(){const now=Date.now(),c=cur(),tid=S.now?S.round+":"+S.now:"",gap=K.run?now-K.run:0;
@@ -2686,7 +2690,9 @@ function runDM(){
       {const e=b(open?"Less":"More",()=>{more=open?null:x.id;draw()},"More for "+x.name);e.classList.add("mb");e.setAttribute("aria-expanded",open)}
       r.append(n,w,t);if(open)r.append(mo);if(x.down&&!x.mob){x.ok=x.ok||0;x.bad=x.bad||0;r.append(saves(x,(k,v)=>change(()=>x[k]=v),x.name+" "))}L.append(r)}ckDraw()}
   let on="";draw.quiet=()=>{const k=S.list.map(online).join();if(k!==on&&!(document.activeElement&&$("dList").contains(document.activeElement))){on=k;draw()}};
-  function hurt(x,s){const v=prompt((s<0?"Damage to ":"Healing for ")+x.name);const n=Math.abs(parseInt(v,10));if(n)change(()=>x.hp=Math.max(0,Math.min(x.max,x.hp+s*n)))}
+  function hurt(x,s){const v=prompt((s<0?"Damage to ":"Healing for ")+x.name);const n=Math.abs(parseInt(v,10));if(!n)return;const held=s<0&&conds(x).includes("concentration");change(()=>x.hp=Math.max(0,Math.min(x.max,x.hp+s*n)));
+    if(held&&x.hp>0){const id=x.id;$("kTitle").textContent=x.name+" is concentrating";$("kDc").textContent=Math.min(30,Math.max(10,Math.floor(n/2)));$("kLost").onclick=()=>{$("kBox").close();const c=S.list.find(c=>c.id===id);if(c)change(()=>afflict(c,"concentration",false))};$("kBox").showModal()}}
+  $("kKept").onclick=()=>$("kBox").close();
   $("bNext").onclick=()=>{if(!S.now){K.t={};K.run=null}change(step)};$("bUndo").onclick=()=>{if(undo.length){const hold=S.hold,tops=S.tops,toks=Object.fromEntries(S.list.map(c=>[c.id,c.tok]));const v=S.v,pids=Object.fromEntries(S.list.map(c=>[c.id,c.pid])),seats=Object.fromEntries(S.list.map(c=>[c.id,c.seat]));S=JSON.parse(undo.pop());S.v=v;bump();S.hold=hold;S.tops=tops;S.key=rid(8);for(const c of S.list)c.seat=seats[c.id]||c.seat||0;for(const c of S.list)if(toks[c.id]){c.tok=toks[c.id];c.pid=pids[c.id]}store.set("init-dm",S);draw();send()}};
   function art(i){G.i=(i+ART.length)%ART.length;store.set("init-tv",G);$("gPick").value=G.i;clearInterval(gt);if(G.auto)gt=setInterval(()=>art(G.i+1),G.secs*1000);change(()=>{},false)}
   ART.forEach((n,i)=>$("gPick").append(new Option(n,i)));if(!(G.i>=0&&G.i<ART.length))G.i=0;$("gAuto").checked=G.auto;$("gSecs").value=G.secs;
@@ -2707,6 +2713,19 @@ function runDM(){
   $("kPause").onclick=()=>kSet(()=>{K.paused=!K.paused;if(K.cd){K.cd.left=cdNow();K.cd.at=K.paused?null:Date.now()}});$("kStop").onclick=()=>kSet(()=>K.cd=null);
   document.querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>kSet(()=>{if(S.now&&!S.passed)K.cd={len:b.dataset.cd*1000,left:b.dataset.cd*1000-part(),at:K.paused?null:Date.now()}}));
   kDraw();
+  /* saved fights live in this browser only, and are never sent to anyone */
+  let fights=store.get("init-fights"),lastFight="";if(!Array.isArray(fights))fights=[];
+  const baseName=n=>n.replace(/ \d+$/,""),sumUp=l=>{const m=new Map();for(const x of l)m.set(baseName(x.name),(m.get(baseName(x.name))||0)+1);return[...m].map(([n,k])=>k>1?k+" \u00d7 "+n:n).join(", ")};
+  const fKeep=()=>{store.set("init-fights",fights);fDraw()};
+  function fDraw(){const L=$("fList");L.textContent="";$("fNone").hidden=!!fights.length;$("fHidL").hidden=!fights.length;
+    for(const f of fights){const li=el("li",""),d=el("div","");const b=(t,a,go)=>{const e=el("button","",t);e.type="button";e.setAttribute("aria-label",a);e.onclick=go;d.append(e)};
+      b("Load","Load "+f.name,()=>{lastFight=f.name;change(()=>f.mobs.forEach(x=>add({name:x.name,init:x.init,mob:true,ally:!!x.ally,hidden:$("fHid").checked,hp:x.max,max:x.max})))});
+      b("Delete","Delete "+f.name,()=>{if(confirm("Delete the saved fight \""+f.name+"\"?")){fights=fights.filter(y=>y!==f);fKeep()}});
+      li.append(el("b","",f.name),el("small","",sumUp(f.mobs)),d);L.append(li)}}
+  $("fSave").onclick=()=>{const l=order().filter(x=>x.mob);if(!l.length)return alert("There are no mobs in the list yet. Add some first.");
+    const name=clean(prompt("Name this fight",lastFight));if(!name)return;const old=fights.findIndex(f=>f.name.toLowerCase()===name.toLowerCase());if(old>=0&&!confirm("Replace the saved fight \""+fights[old].name+"\"?"))return;
+    const f={name,mobs:l.map(x=>({name:x.name,init:x.init,max:x.max,ally:!!x.ally}))};if(old>=0)fights[old]=f;else fights.push(f);lastFight=name;fKeep()};
+  fDraw();
   $("bNew").onclick=()=>{if(confirm("Clear all mobs, conditions and everyone's initiative?"))change(()=>{S.list=S.list.filter(c=>!c.mob);S.list.forEach(c=>{c.init=null;c.cond=[];c.help=[];fall(c,false)});S.now=null;S.round=S.seen=0;S.passed=false;K.t={};K.run=null;if(K.cd&&!K.cd.keep)K.cd=null})};
   $("fMob").onsubmit=e=>{e.preventDefault();const by=e.submitter?e.submitter.id:"",pl=by==="mPl",name=clean($("mName").value),init=num($("mInit").value),hp=parseInt($("mHp").value,10)||null,q=Math.max(1,Math.min(20,parseInt($("mQty").value,10)||1));if(!name||init==null)return;
     change(()=>{for(let k=1;k<=q;k++)add(pl?{name:q>1?name.slice(0,27)+" "+k:name,init}:{name:q>1?name.slice(0,27)+" "+k:name,init,mob:true,ally:by==="mFr",hidden:$("mHid").checked,hp,max:hp})});$("mName").value="";$("mHp").value="";$("mQty").value=1;$("mName").focus()};
@@ -2742,6 +2761,7 @@ function badge(c){const k=stat(c);return k?el("span","st "+k,STAT[k]):""}
 function saves(c,set,who){const b=el("div","saves");for(const[k,t]of[["ok","Saves"],["bad","Fails"]]){const g=el("span");for(let n=1;n<=3;n++){const p=el("button","pip "+k);p.type="button";const on=c[k]>=n;p.setAttribute("aria-pressed",on);p.setAttribute("aria-label",who+t.toLowerCase()+" "+n);p.onclick=()=>set(k,c[k]===n?n-1:n);g.append(p)}b.append(el("div","",t),g)}return b}
 /* ---------- conditions: name, colour, how it moves on the TV, short line for the TV, rules in brief, icon ---------- */
 const CND={
+concentration:["Concentration","#d4ff5c","rise","Con save when hit, or lose the spell","Keeping a spell going. On taking damage, make a Constitution save: 10 or half the damage, whichever is higher (30 at most). Ends if incapacitated or killed, or on starting another concentration spell.","M12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM12 1.500V5M12 19v3.500M1.500 12H5M19 12h3.500"],
 blinded:["Blinded","#c3c6da","flick","Attacks at disadvantage, easy to hit","Can't see, and fails any check that needs sight. Attacks against it have advantage. Its own attacks have disadvantage.","M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM4 21 20 3"],
 charmed:["Charmed","#ff7ac0","rise","Can't harm the charmer","Can't attack the charmer or target them with anything harmful. The charmer has advantage on social checks with it.","M12 20S3 14.5 3 8.7A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 9 1.7C21 14.5 12 20 12 20z"],
 deafened:["Deafened","#8fc3dd","drift","Can't hear a thing","Can't hear, and fails any check that needs hearing.","M4 9v6h4l5 4V5L8 9zM17 9l4 6M21 9l-4 6"],
@@ -2762,6 +2782,8 @@ const helpers=(c,list)=>(c&&c.help||[]).map(i=>list.find(x=>x.id===i)).filter(Bo
 const conds=c=>(c&&c.cond||[]).filter(k=>CND[k]);
 function icon(k){const N="http://www.w3.org/2000/svg",g=document.createElementNS(N,"svg"),p=document.createElementNS(N,"path");g.setAttribute("viewBox","0 0 24 24");g.setAttribute("class","ic");g.setAttribute("role","img");g.setAttribute("aria-label",k==="ex"?"Exhaustion":k==="help"?"Helped, has advantage":CND[k][0]);if(k==="help")g.style.color=HELPC;else if(k!=="ex")g.style.color=CND[k][1];p.setAttribute("d",k==="ex"?TIRED:k==="help"?LIFT:CND[k][5]);if(k==="invisible")p.setAttribute("stroke-dasharray","2.4 2.4");g.append(p);return g}
 function icons(c,max){const l=conds(c),b=el("span","ics"),h=(c.help||[]).length;if(h)b.append(icon("help"));for(const k of l.slice(0,max))b.append(icon(k));if(l.length>max)b.append(el("span","","+"+(l.length-max)));if(c.ex){const x=el("span","exb");x.style.setProperty("--k",EXC[c.ex]);x.append(icon("ex"),el("b","",c.ex>=6?"6":"\u2212"+c.ex*2));b.append(x)}return l.length||c.ex||h?b:""}
+/* out of action, so a spell can't be kept going */
+const OUT=["incapacitated","paralyzed","petrified","stunned","unconscious"],outOf=c=>!!c.down||c.ex>=6||(c.max!=null&&c.hp===0)||conds(c).some(k=>OUT.includes(k));
 function meter(n){const m=el("span","mtr");for(let i=1;i<=6;i++)m.append(el("i",i<=n?"on":""));return m}
 /* ---------- dice: rolled on this device and shown only here ---------- */
 const DIE={4:"M17 3 32 30H2z",6:"M4 4h26v26H4z",8:"M17 2 31 17 17 32 3 17z",10:"M17 2 32 20 17 32 2 20zM2 20l10-1 5-17 5 17 10 1M12 19l5 13 5-13",12:"M17 2 32 13 26 31H8L2 13z",20:"M17 2 30 9.5v15L17 32 4 24.5v-15zM17 9l8 13H9z",100:"M12 5 22 17 12 29 2 17zM18.5 7.2 22 3.5 32.5 17 22 30.5 18.5 26.8"};
@@ -2798,12 +2820,12 @@ setInterval(()=>{if(CK&&CK.on)ckDraw()},200);
 const picker={who:null};
 function pick(title,get,set,ex){picker.get=get;picker.set=set;picker.ex=ex;$("cTitle").textContent=title;pickDraw();$("cBox").showModal()}
 function pickDraw(){if(!picker.get)return;const c=picker.get(),L=$("cList");if(!c||stat(c)==="dead"){picker.get=null;if($("cBox").open)$("cBox").close();return}
-  const on=conds(c),lv=c.ex||0,sig=on.join()+lv;if(L.children.length&&L.dataset.sig===sig)return;L.dataset.sig=sig;
+  const on=conds(c),lv=c.ex||0,gone=outOf(c),sig=on.join()+lv+gone;if(L.children.length&&L.dataset.sig===sig)return;L.dataset.sig=sig;
   const had=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.k:null;L.textContent="";
   const E=el("div","exh"),R=el("div","lv");E.style.setProperty("--k",EXC[lv]||"#dcbfb0");const H=el("div","");H.append(el("b","","Exhaustion"),el("small","",lv?"Level "+lv+": "+EXT(lv):"None. Each level is \u22122 on d20 tests and \u22125 ft. speed. Level 6 is death."));
   for(let i=0;i<=6;i++){const b=el("button","",String(i));b.type="button";b.dataset.k="ex"+i;b.setAttribute("aria-label","Exhaustion "+i);b.setAttribute("aria-pressed",i===lv);b.onclick=()=>{if(i===lv||(i===6&&!confirm("Level 6 exhaustion is death. Set it?")))return;picker.ex(i)};R.append(b);if("ex"+i===had)setTimeout(()=>b.focus({preventScroll:true}))}
   E.append(icon("ex"),H,R);L.append(E);
-  for(const k in CND){const b=el("button","cnd"),x=el("span","");b.type="button";b.dataset.k=k;b.style.setProperty("--k",CND[k][1]);b.setAttribute("aria-pressed",on.includes(k));x.append(el("b","",CND[k][0]),el("small","",CND[k][4]));b.append(icon(k),x);b.onclick=()=>picker.set(k,!on.includes(k));L.append(b);if(k===had)b.focus({preventScroll:true})}}
+  for(const k in CND){const b=el("button","cnd"),x=el("span","");b.type="button";b.dataset.k=k;b.style.setProperty("--k",CND[k][1]);b.setAttribute("aria-pressed",on.includes(k));x.append(el("b","",CND[k][0]),el("small","",CND[k][4]));if(k==="concentration"&&gone){b.disabled=true;x.lastChild.textContent="Can't concentrate while out of action."}b.append(icon(k),x);b.onclick=()=>picker.set(k,!on.includes(k));L.append(b);if(k===had)b.focus({preventScroll:true})}}
 /* ---------- seats: the DM has the whole top edge. Nine places for players go clockwise round the rest: corner, side, corner, three along the bottom, corner, side, corner ---------- */
 const SEATS=9,DMS=10,TURN=[0,-135,-90,-45,0,0,0,45,90,135,180];
 /* how far round the edge of the screen a place is, clockwise from the top left */
@@ -2912,7 +2934,7 @@ function runTV(room){show("tv");$("tv").append($("net"));let rot=180;const lit={
         const v=el("div","neg","\u2212"+ex*2),sp=el("div","spd");sp.append(el("b","","\u2212"+ex*5+" ft."),el("small","","speed"));b.append(v,t,sp);B.append(b);const lid=el("div","lids");lid.style.setProperty("--l",ex);F.append(lid)}
       if(l.length){const g=el("div","glow"),at=l.map(k=>CND[k][1]);g.style.setProperty("--a",at[0]);g.style.setProperty("--b",at[1]||at[0]);F.append(g);
         for(let i=0;i<8;i++){const k=l[i%l.length],p=icon(k);p.setAttribute("class","ic bit "+CND[k][2]);p.style.left=(i*37+5)%96+"%";p.style.setProperty("--Y",(i*53+9)%84);p.style.setProperty("--y",(i*53+9)%84+"%");p.style.setProperty("--z",5+(i*7)%9);p.style.setProperty("--t",7+(i*5)%8+"s");p.style.setProperty("--w",-(i*1.7)+"s");F.append(p)}}}
-    if(had)for(const x of s.list){const was=had[x.id];if(was)for(const k of conds(x))if(!was.c.includes(k)&&queue.length<4)queue.push([x.name,k,CND[k][0],CND[k][1],""]);if(was)for(const i of x.help||[])if(!was.h.includes(i)&&queue.length<4)queue.push([x.name,"help","Helped",HELPC,"by "+names(helpers({help:[i]},s.list))+", advantage on their turn"]);if(was&&x.ex>was.ex&&queue.length<4)queue.push([x.name,"ex",x.ex>=6?"Dead":"Exhaustion "+x.ex,EXC[x.ex],x.ex>=6?"from exhaustion":EXT(x.ex)])}
+    if(had)for(const x of s.list){const was=had[x.id];if(was)for(const k of conds(x))if(!was.c.includes(k)&&queue.length<4)queue.push([x.name,k,CND[k][0],CND[k][1],""]);if(was&&s.on&&was.c.includes("concentration")&&!conds(x).includes("concentration")&&queue.length<4)queue.push([x.name,"concentration","Concentration over","#dcbfb0","The spell ends"]);if(was)for(const i of x.help||[])if(!was.h.includes(i)&&queue.length<4)queue.push([x.name,"help","Helped",HELPC,"by "+names(helpers({help:[i]},s.list))+", advantage on their turn"]);if(was&&x.ex>was.ex&&queue.length<4)queue.push([x.name,"ex",x.ex>=6?"Dead":"Exhaustion "+x.ex,EXC[x.ex],x.ex>=6?"from exhaustion":EXT(x.ex)])}
     had=Object.fromEntries(s.list.map(x=>[x.id,{c:conds(x),ex:x.ex||0,h:x.help||[]}]));shout()}
   function shout(){if(busy||!queue.length)return;busy=true;const[n,k,title,col,sub]=queue.shift(),P=$("splash");P.textContent="";const r=el("div","ring");r.append(icon(k));P.style.setProperty("--k",col);if(k==="ex")r.style.color=col;P.append(r,el("div","who",n),el("div","big wh",title),sub?el("div","sub",sub):"");P.className="hit";setTimeout(()=>{P.className="";busy=false;setTimeout(shout,250)},2600)}
   const paint=()=>{const A=window.TV_ART,src=want>0&&A&&A[want-1];if(bg===want||(want>0&&!A))return;bg=want;const on=L[front],off=L[1-front];
